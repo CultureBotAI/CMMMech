@@ -102,6 +102,9 @@ def test_protein_examples_and_causal_graphs_rendered():
     assert "https://www.uniprot.org/uniprotkb/Q747K6" in akaganeite_html
     assert "SWISS_PROT" in akaganeite_html
     assert "Causal Graphs &amp; Molecular Pathways" in akaganeite_html
+    assert 'class="causal-diagram"' in akaganeite_html
+    assert 'href="#record-graph-1-edge-1"' in akaganeite_html
+    assert 'id="record-graph-1-edge-1"' in akaganeite_html
     assert "causal-node-pca_imch_cbcl_akaganeite_pathway-imch_cytochrome" in akaganeite_html
 
     manganese_html = (PAGES_DIR / "materials" / "manganese.html").read_text(encoding="utf-8")
@@ -166,6 +169,7 @@ def test_ima_symbol_and_polymorph_or_grade_rendered(tmp_path):
         lstrip_blocks=True,
     )
     env.filters["curie_url"] = render_pages.curie_url
+    env.filters["diagram_layout"] = render_pages.diagram_layout
     env.globals["build_provenance"] = {
         "total_materials": 1,
         "total_mechanisms": 0,

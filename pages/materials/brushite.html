@@ -209,7 +209,44 @@
       </div>
     </div>
     <p style="margin: .5rem 0; font-size: .94rem;">Causal pathway linking heterologous/native UreABC urease activity to pH elevation, dissolved phosphorus return, and transition from initial brushite/apatite precipitates to calcite.</p>
-
+<figure class="causal-diagram">
+  <figcaption>Arrows point to their targets. Select a node for its definition or a relationship for its recorded details.</figcaption>
+  <div class="causal-scroll" role="region" aria-label="Scrollable causal diagram" tabindex="0">
+    <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="record-graph-1-title record-graph-1-desc"
+         width="392" height="380" viewBox="0 0 392 380">
+      <title id="record-graph-1-title">Urease-driven pH shift and calcium-phosphate to calcite transition</title>
+      <desc id="record-graph-1-desc">4 nodes and 3 directed relationships. Text descriptions follow the diagram.</desc>
+      <defs><marker id="record-graph-1-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+      <a class="causal-arrow" href="#record-graph-1-edge-1" aria-label="UreABC nickel-dependent urease complex (ureA, ureB, ureC) — catalyzes → Ammonium and carbonate alkalinity generation (pH elevation). Read edge details.">
+        <title>UreABC nickel-dependent urease complex (ureA, ureB, ureC) — catalyzes → Ammonium and carbonate alkalinity generation (pH elevation)</title>
+        <path data-source="ureabc_urease_complex" data-target="urea_hydrolysis_alkalinity" d="M200 25 H356 V127 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="22">catalyzes</text>
+      </a>
+      <a class="causal-arrow" href="#record-graph-1-edge-2" aria-label="Ammonium and carbonate alkalinity generation (pH elevation) — drives → Brushite (CaHPO4·2H2O) and calcium carbonate co-precipitate. Read edge details.">
+        <title>Ammonium and carbonate alkalinity generation (pH elevation) — drives → Brushite (CaHPO4·2H2O) and calcium carbonate co-precipitate</title>
+        <path data-source="urea_hydrolysis_alkalinity" data-target="precipitated_mineral_phase" d="M200 151 H356 V313 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="148">drives</text>
+      </a>
+      <a class="causal-arrow" href="#record-graph-1-edge-3" aria-label="Dissolved Ca(II) and phosphate in acidic pre-mineralization solution — incorporates into → Brushite (CaHPO4·2H2O) and calcium carbonate co-precipitate. Read edge details.">
+        <title>Dissolved Ca(II) and phosphate in acidic pre-mineralization solution — incorporates into → Brushite (CaHPO4·2H2O) and calcium carbonate co-precipitate</title>
+        <path data-source="dissolved_metal_cations" data-target="precipitated_mineral_phase" d="M200 211 H374 V337 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="208">incorporates into</text>
+      </a>
+      <a class="causal-box" href="#causal-node-ureolytic_brushite_calcite_phase_transition_graph-ureabc_urease_complex" aria-label="UreABC nickel-dependent urease complex (ureA, ureB, ureC). Read node definition.">
+        <rect x="8" y="8" width="192" height="88" rx="6"/>
+<text x="17" y="29">UreABC nickel-</text><text x="17" y="47">dependent urease</text><text x="17" y="65">complex (ureA, ureB,</text><text x="17" y="83">ureC)</text>      </a>
+      <a class="causal-box" href="#causal-node-ureolytic_brushite_calcite_phase_transition_graph-urea_hydrolysis_alkalinity" aria-label="Ammonium and carbonate alkalinity generation (pH elevation). Read node definition.">
+        <rect x="8" y="110" width="192" height="70" rx="6"/>
+<text x="17" y="131">Ammonium and carbonate</text><text x="17" y="149">alkalinity generation</text><text x="17" y="167">(pH elevation)</text>      </a>
+      <a class="causal-box" href="#causal-node-ureolytic_brushite_calcite_phase_transition_graph-dissolved_metal_cations" aria-label="Dissolved Ca(II) and phosphate in acidic pre-mineralization solution. Read node definition.">
+        <rect x="8" y="194" width="192" height="88" rx="6"/>
+<text x="17" y="215">Dissolved Ca(II) and</text><text x="17" y="233">phosphate in acidic</text><text x="17" y="251">pre-mineralization</text><text x="17" y="269">solution</text>      </a>
+      <a class="causal-box" href="#causal-node-ureolytic_brushite_calcite_phase_transition_graph-precipitated_mineral_phase" aria-label="Brushite (CaHPO4·2H2O) and calcium carbonate co-precipitate. Read node definition.">
+        <rect x="8" y="296" width="192" height="70" rx="6"/>
+<text x="17" y="317">Brushite (CaHPO4·2H2O)</text><text x="17" y="335">and calcium carbonate</text><text x="17" y="353">co-precipitate</text>      </a>
+    </svg>
+  </div>
+</figure>
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Nodes (4):</strong>
     <table style="margin: .4rem 0 .8rem; font-size: .88rem;">
       <thead>
@@ -296,13 +333,13 @@
 
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Edges (3):</strong>
     <ul style="margin: .4rem 0 0; padding-left: 1.2rem; font-size: .88rem;">
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-1" style="margin-bottom: .35rem;">
         <code>ureabc_urease_complex</code> &rarr; <strong>hydrolysis of urea to ammonia and carbonate</strong> (<code>catalyzes</code>) &rarr; <code>urea_hydrolysis_alkalinity</code>
 : UreABC hydrolyzes urea, releasing ammonium and carbonate ions and raising solution pH.[<a href="#source-heveran2019"><code>heveran2019</code></a>]      </li>
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-2" style="margin-bottom: .35rem;">
         <code>urea_hydrolysis_alkalinity</code> &rarr; <strong>pH-driven brushite/apatite dissolution and calcite replacement</strong> (<code>drives</code>) &rarr; <code>precipitated_mineral_phase</code>
 : Progressive ureolytic pH elevation and carbonate alkalinity generation drive the replacement of initial brushite and apatite precipitates by bulk calcite while dissolved phosphorus returns to solution.[<a href="#source-heveran2019"><code>heveran2019</code></a>]      </li>
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-3" style="margin-bottom: .35rem;">
         <code>dissolved_metal_cations</code> &rarr; <strong>cation precipitation with carbonate/phosphate</strong> (<code>incorporates_into</code>) &rarr; <code>precipitated_mineral_phase</code>
 : Dissolved Ca(II) and medium-derived phosphate precipitate initially as brushite (CaHPO4·2H2O) and apatite before ureolytic alkalinization converts the bulk solid assemblage to calcite with phosphorus release back into solution.[<a href="#source-heveran2019"><code>heveran2019</code></a>]      </li>
     </ul>
