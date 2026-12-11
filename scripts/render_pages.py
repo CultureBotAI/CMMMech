@@ -23,6 +23,8 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from cmmmech.site_diagram import diagram_layout
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES_DIR = REPO_ROOT / "src" / "cmmmech" / "templates"
 RECORDS_DIR = REPO_ROOT / "data" / "records"
@@ -231,6 +233,7 @@ def render(out_dir: Path) -> None:
         lstrip_blocks=True,
     )
     env.filters["curie_url"] = curie_url
+    env.filters["diagram_layout"] = diagram_layout
 
     raw_records = load_records()
     records_data = [prepare_record_data(p, d) for p, d in raw_records]

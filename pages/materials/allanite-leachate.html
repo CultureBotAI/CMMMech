@@ -263,7 +263,60 @@
       </div>
     </div>
     <p style="margin: .5rem 0; font-size: .94rem;">Causal pathway for engineered Issatchenkia orientalis (Pichia kudriavzevii) strain JL04 in a two-step bioprocess where fed-batch glucose fermentation produces oxalic acid (19.0 g/L at 0.16 g/L/h) that selectively precipitates rare earth elements from acidic allanite leachate (Lu et al. 2026). Strain JL04 combines heterologous expression of Aspergillus niger oxaloacetate acetylhydrolase oahA (An10g00820; UniProtKB:A2QUT2) and the A. niger dicarboxylate-tricarboxylate carrier dtcA (An08g05400; UniProtKB:A2QPZ7) with overexpression of Saccharomyces cerevisiae pyruvate kinase PYK1 (CDC19; UniProtKB:P00549, selected over evaluated endogenous I. orientalis PYK1 JL09_g4285 / C5L36_0A06840, UniProtKB:A0A1V2LFH0) and endogenous I. orientalis pyruvate carboxylase PYC (JL09_g4901 / C5L36_0A02450; UniProtKB:A0A1V2LT98 in reference proteome UP000249293) plus deletion of endogenous glycerol-3-phosphate dehydrogenase GPD (JL09_g1506 / C5L36_0E02100; UniProtKB:A8W1U0 and reference-proteome UniProtKB:A0A2U9RB90).</p>
-
+<figure class="causal-diagram">
+  <figcaption>Arrows point to their targets. Select a node for its definition or a relationship for its recorded details.</figcaption>
+  <div class="causal-scroll" role="region" aria-label="Scrollable causal diagram" tabindex="0">
+    <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="record-graph-1-title record-graph-1-desc"
+         width="432" height="656" viewBox="0 0 432 656">
+      <title id="record-graph-1-title">Engineered Issatchenkia orientalis (Pichia kudriavzevii) JL04 bio-oxalic acid biosynthesis and REE precipitation from allanite leachate</title>
+      <desc id="record-graph-1-desc">6 nodes and 5 directed relationships. Text descriptions follow the diagram.</desc>
+      <defs><marker id="record-graph-1-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+      <a class="causal-arrow" href="#record-graph-1-edge-1" aria-label="Heterologous S. cerevisiae pyruvate kinase PYK1 (CDC19) — supplies substrate for → Endogenous pyruvate carboxylase PYC (2x copy integration, with Pcoah and HbOT2). Read edge details.">
+        <title>Heterologous S. cerevisiae pyruvate kinase PYK1 (CDC19) — supplies substrate for → Endogenous pyruvate carboxylase PYC (2x copy integration, with Pcoah and HbOT2)</title>
+        <path data-source="pyk1_pyruvate_kinase" data-target="pyc_pyruvate_carboxylase" d="M200 25 H396 V211 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="22">supplies substrate for</text>
+      </a>
+      <a class="causal-arrow" href="#record-graph-1-edge-2" aria-label="Endogenous glycerol-3-phosphate dehydrogenase GPD deletion (Δgpd) — positively regulates → Endogenous pyruvate carboxylase PYC (2x copy integration, with Pcoah and HbOT2). Read edge details.">
+        <title>Endogenous glycerol-3-phosphate dehydrogenase GPD deletion (Δgpd) — positively regulates → Endogenous pyruvate carboxylase PYC (2x copy integration, with Pcoah and HbOT2)</title>
+        <path data-source="gpd_glycerol_phosphate_dehydrogenase_knockout" data-target="pyc_pyruvate_carboxylase" d="M200 109 H414 V235 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="106">positively regulates</text>
+      </a>
+      <a class="causal-arrow" href="#record-graph-1-edge-3" aria-label="Endogenous pyruvate carboxylase PYC (2x copy integration, with Pcoah and HbOT2) — produces → Centrifuged JL04 fermentation supernatant (22.00 and 42.70 g/L bio-oxalic acid). Read edge details.">
+        <title>Endogenous pyruvate carboxylase PYC (2x copy integration, with Pcoah and HbOT2) — produces → Centrifuged JL04 fermentation supernatant (22.00 and 42.70 g/L bio-oxalic acid)</title>
+        <path data-source="pyc_pyruvate_carboxylase" data-target="jl04_secreted_oxalic_acid_supernatant" d="M200 259 H396 V313 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="256">produces</text>
+      </a>
+      <a class="causal-arrow" href="#record-graph-1-edge-4" aria-label="Centrifuged JL04 fermentation supernatant (22.00 and 42.70 g/L bio-oxalic acid) — acts on → Chemically purified and HCl-reconstituted Halleck Creek allanite pregnant leach solution. Read edge details.">
+        <title>Centrifuged JL04 fermentation supernatant (22.00 and 42.70 g/L bio-oxalic acid) — acts on → Chemically purified and HCl-reconstituted Halleck Creek allanite pregnant leach solution</title>
+        <path data-source="jl04_secreted_oxalic_acid_supernatant" data-target="prepared_allanite_pregnant_leach_liquor" d="M200 337 H396 V433 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="334">acts on</text>
+      </a>
+      <a class="causal-arrow" href="#record-graph-1-edge-5" aria-label="Chemically purified and HCl-reconstituted Halleck Creek allanite pregnant leach solution — transforms into → Precipitated rare-earth oxalate solids (&gt;99% TREE solution depletion at &gt;=2.70 g/L oxalic acid). Read edge details.">
+        <title>Chemically purified and HCl-reconstituted Halleck Creek allanite pregnant leach solution — transforms into → Precipitated rare-earth oxalate solids (&gt;99% TREE solution depletion at &gt;=2.70 g/L oxalic acid)</title>
+        <path data-source="prepared_allanite_pregnant_leach_liquor" data-target="precipitated_mixed_ree_oxalates" d="M200 457 H396 V553 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="454">transforms into</text>
+      </a>
+      <a class="causal-box" href="#causal-node-engineered_kudriavzevii_jl04_oxalate_ree_precipitation_graph-pyk1_pyruvate_kinase" aria-label="Heterologous S. cerevisiae pyruvate kinase PYK1 (CDC19). Read node definition.">
+        <rect x="8" y="8" width="192" height="70" rx="6"/>
+<text x="17" y="29">Heterologous S.</text><text x="17" y="47">cerevisiae pyruvate</text><text x="17" y="65">kinase PYK1 (CDC19)</text>      </a>
+      <a class="causal-box" href="#causal-node-engineered_kudriavzevii_jl04_oxalate_ree_precipitation_graph-gpd_glycerol_phosphate_dehydrogenase_knockout" aria-label="Endogenous glycerol-3-phosphate dehydrogenase GPD deletion (Δgpd). Read node definition.">
+        <rect x="8" y="92" width="192" height="88" rx="6"/>
+<text x="17" y="113">Endogenous</text><text x="17" y="131">glycerol-3-phosphate</text><text x="17" y="149">dehydrogenase GPD</text><text x="17" y="167">deletion (Δgpd)</text>      </a>
+      <a class="causal-box" href="#causal-node-engineered_kudriavzevii_jl04_oxalate_ree_precipitation_graph-pyc_pyruvate_carboxylase" aria-label="Endogenous pyruvate carboxylase PYC (2x copy integration, with Pcoah and HbOT2). Read node definition.">
+        <rect x="8" y="194" width="192" height="88" rx="6"/>
+<text x="17" y="215">Endogenous pyruvate</text><text x="17" y="233">carboxylase PYC (2x</text><text x="17" y="251">copy integration, with</text><text x="17" y="269">Pcoah and HbOT2)</text>      </a>
+      <a class="causal-box" href="#causal-node-engineered_kudriavzevii_jl04_oxalate_ree_precipitation_graph-jl04_secreted_oxalic_acid_supernatant" aria-label="Centrifuged JL04 fermentation supernatant (22.00 and 42.70 g/L bio-oxalic acid). Read node definition.">
+        <rect x="8" y="296" width="192" height="106" rx="6"/>
+<text x="17" y="317">Centrifuged JL04</text><text x="17" y="335">fermentation</text><text x="17" y="353">supernatant (22.00 and</text><text x="17" y="371">42.70 g/L bio-oxalic</text><text x="17" y="389">acid)</text>      </a>
+      <a class="causal-box" href="#causal-node-engineered_kudriavzevii_jl04_oxalate_ree_precipitation_graph-prepared_allanite_pregnant_leach_liquor" aria-label="Chemically purified and HCl-reconstituted Halleck Creek allanite pregnant leach solution. Read node definition.">
+        <rect x="8" y="416" width="192" height="106" rx="6"/>
+<text x="17" y="437">Chemically purified</text><text x="17" y="455">and HCl-reconstituted</text><text x="17" y="473">Halleck Creek allanite</text><text x="17" y="491">pregnant leach</text><text x="17" y="509">solution</text>      </a>
+      <a class="causal-box" href="#causal-node-engineered_kudriavzevii_jl04_oxalate_ree_precipitation_graph-precipitated_mixed_ree_oxalates" aria-label="Precipitated rare-earth oxalate solids (&gt;99% TREE solution depletion at &gt;=2.70 g/L oxalic acid). Read node definition.">
+        <rect x="8" y="536" width="192" height="106" rx="6"/>
+<text x="17" y="557">Precipitated rare-</text><text x="17" y="575">earth oxalate solids</text><text x="17" y="593">(&gt;99% TREE solution</text><text x="17" y="611">depletion at &gt;=2.70</text><text x="17" y="629">g/L oxalic acid)</text>      </a>
+    </svg>
+  </div>
+</figure>
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Nodes (6):</strong>
     <table style="margin: .4rem 0 .8rem; font-size: .88rem;">
       <thead>
@@ -392,19 +445,19 @@
 
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Edges (5):</strong>
     <ul style="margin: .4rem 0 0; padding-left: 1.2rem; font-size: .88rem;">
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-1" style="margin-bottom: .35rem;">
         <code>pyk1_pyruvate_kinase</code> &rarr; <strong>conversion of phosphoenolpyruvate to pyruvate substrate for PYC</strong> (<code>supplies_substrate_for</code>) &rarr; <code>pyc_pyruvate_carboxylase</code>
 : Overexpressed S. cerevisiae PYK1 increases pyruvate supply for conversion to oxaloacetate by endogenous PYC.[<a href="#source-lu2026"><code>lu2026</code></a>]      </li>
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-2" style="margin-bottom: .35rem;">
         <code>gpd_glycerol_phosphate_dehydrogenase_knockout</code> &rarr; <strong>deletion of competing glycerol branch redirects glycolytic carbon flux</strong> (<code>positively_regulates</code>) &rarr; <code>pyc_pyruvate_carboxylase</code>
 : Deletion of endogenous GPD eliminates ~12 g/L glycerol byproduct accumulation and preserves glycolytic carbon flux toward pyruvate and oxaloacetate.[<a href="#source-lu2026"><code>lu2026</code></a>]      </li>
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-3" style="margin-bottom: .35rem;">
         <code>pyc_pyruvate_carboxylase</code> &rarr; <strong>anaplerotic oxaloacetate synthesis coupled to Pcoah cleavage and HbOT2 export</strong> (<code>produces</code>) &rarr; <code>jl04_secreted_oxalic_acid_supernatant</code>
 : PYC generates oxaloacetate that is cleaved by heterologous Pcoah into oxalic acid and exported via HbOT2 into the fermentation broth.[<a href="#source-lu2026"><code>lu2026</code></a>]      </li>
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-4" style="margin-bottom: .35rem;">
         <code>jl04_secreted_oxalic_acid_supernatant</code> &rarr; <strong>oxalate complexation and selective REE(III) precipitation at pH 1.5</strong> (<code>acts_on</code>) &rarr; <code>prepared_allanite_pregnant_leach_liquor</code>
 : Centrifuged JL04 culture supernatant supplies oxalate anions to the HCl-reconstituted allanite leach liquor at pH 1.5.[<a href="#source-lu2026"><code>lu2026</code></a>]      </li>
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-5" style="margin-bottom: .35rem;">
         <code>prepared_allanite_pregnant_leach_liquor</code> &rarr; <strong>precipitation of dissolved LREEs and HREEs from pregnant leach liquor</strong> (<code>transforms_into</code>) &rarr; <code>precipitated_mixed_ree_oxalates</code>
 : Dissolved rare-earth cations precipitate as REE oxalates with &gt;99% TREE solution depletion above nominal 2.70 g/L oxalic acid.[<a href="#source-lu2026_data1"><code>lu2026_data1</code></a>]      </li>
     </ul>

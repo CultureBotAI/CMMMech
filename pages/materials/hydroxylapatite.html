@@ -209,7 +209,36 @@
       </div>
     </div>
     <p style="margin: .5rem 0; font-size: .94rem;">Causal pathway linking periplasmic alkaline phosphatase PhoA (UniProtKB:P00634, grounded via E. coli K-12 reference proteome UP000000625) in Escherichia coli K-12 substr. W3110 (pMP7604) biofilms to hydrolysis of 10 mM beta-glycerophosphate and precipitation of WAXS-assigned nanocrystalline hydroxyapatite on salt-free LB agar with 1 or 10 mM CaCl2 (P-Ca 10:1 or 10:10) over 5-10 days at 28 degrees C in Zorzetto et al. (2023), preserving 4% PFA/PBS-fixed biofilm mineralization, 20 mM L-glutathione and pH 10.4 purified-ALP control limits, and unmeasured OH/F/Cl occupancy.</p>
-
+<figure class="causal-diagram">
+  <figcaption>Arrows point to their targets. Select a node for its definition or a relationship for its recorded details.</figcaption>
+  <div class="causal-scroll" role="region" aria-label="Scrollable causal diagram" tabindex="0">
+    <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="record-graph-1-title record-graph-1-desc"
+         width="310" height="260" viewBox="0 0 310 260">
+      <title id="record-graph-1-title">Escherichia coli W3110 alkaline phosphatase (PhoA) driven biofilm hydroxyapatite mineralization</title>
+      <desc id="record-graph-1-desc">3 nodes and 2 directed relationships. Text descriptions follow the diagram.</desc>
+      <defs><marker id="record-graph-1-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+      <a class="causal-arrow" href="#record-graph-1-edge-1" aria-label="PhoA periplasmic alkaline phosphatase (phoA / b0383) — catalyzes → Local orthophosphate (Pi) release from beta-glycerophosphate. Read edge details.">
+        <title>PhoA periplasmic alkaline phosphatase (phoA / b0383) — catalyzes → Local orthophosphate (Pi) release from beta-glycerophosphate</title>
+        <path data-source="phoa_alkaline_phosphatase" data-target="inorganic_phosphate_release" d="M200 25 H292 V109 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="22">catalyzes</text>
+      </a>
+      <a class="causal-arrow" href="#record-graph-1-edge-2" aria-label="Local orthophosphate (Pi) release from beta-glycerophosphate — drives → Biofilm-mineralized hydroxyapatite (Ca5(PO4)3(OH)). Read edge details.">
+        <title>Local orthophosphate (Pi) release from beta-glycerophosphate — drives → Biofilm-mineralized hydroxyapatite (Ca5(PO4)3(OH))</title>
+        <path data-source="inorganic_phosphate_release" data-target="biofilm_hydroxyapatite_phase" d="M200 133 H292 V193 H200" marker-end="url(#record-graph-1-arrow)"/>
+        <text x="208" y="130">drives</text>
+      </a>
+      <a class="causal-box" href="#causal-node-w3110_phoa_biofilm_hydroxyapatite_graph-phoa_alkaline_phosphatase" aria-label="PhoA periplasmic alkaline phosphatase (phoA / b0383). Read node definition.">
+        <rect x="8" y="8" width="192" height="70" rx="6"/>
+<text x="17" y="29">PhoA periplasmic</text><text x="17" y="47">alkaline phosphatase</text><text x="17" y="65">(phoA / b0383)</text>      </a>
+      <a class="causal-box" href="#causal-node-w3110_phoa_biofilm_hydroxyapatite_graph-inorganic_phosphate_release" aria-label="Local orthophosphate (Pi) release from beta-glycerophosphate. Read node definition.">
+        <rect x="8" y="92" width="192" height="70" rx="6"/>
+<text x="17" y="113">Local orthophosphate</text><text x="17" y="131">(Pi) release from</text><text x="17" y="149">beta-glycerophosphate</text>      </a>
+      <a class="causal-box" href="#causal-node-w3110_phoa_biofilm_hydroxyapatite_graph-biofilm_hydroxyapatite_phase" aria-label="Biofilm-mineralized hydroxyapatite (Ca5(PO4)3(OH)). Read node definition.">
+        <rect x="8" y="176" width="192" height="70" rx="6"/>
+<text x="17" y="197">Biofilm-mineralized</text><text x="17" y="215">hydroxyapatite</text><text x="17" y="233">(Ca5(PO4)3(OH))</text>      </a>
+    </svg>
+  </div>
+</figure>
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Nodes (3):</strong>
     <table style="margin: .4rem 0 .8rem; font-size: .88rem;">
       <thead>
@@ -270,10 +299,10 @@
 
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Edges (2):</strong>
     <ul style="margin: .4rem 0 0; padding-left: 1.2rem; font-size: .88rem;">
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-1" style="margin-bottom: .35rem;">
         <code>phoa_alkaline_phosphatase</code> &rarr; <strong>hydrolysis of beta-glycerophosphate to orthophosphate</strong> (<code>catalyzes</code>) &rarr; <code>inorganic_phosphate_release</code>
 : Periplasmic PhoA and biofilm-associated phosphatase activity hydrolyze 10 mM beta-glycerophosphate on P-Ca 10:10 and 10:1 salt-free LB agar at 28 degrees C to release orthophosphate, though a phoA deletion/complementation test was not performed, 20 mM L-glutathione left residual WAXS reflections while altering biofilm diameter (Figure 4A, Figure S7), pH 10.4 purified-ALP assays lacked buffer-only or heat-inactivated controls (Figure 4B), and 4% PFA/PBS-fixed 5-day biofilms retained phosphatase activity and mineralized (Figure S9, Table S10).[<a href="#source-zorzetto_2023"><code>zorzetto_2023</code></a>]      </li>
-      <li style="margin-bottom: .35rem;">
+      <li id="record-graph-1-edge-2" style="margin-bottom: .35rem;">
         <code>inorganic_phosphate_release</code> &rarr; <strong>calcium phosphate supersaturation and matrix-templated crystallization</strong> (<code>drives</code>) &rarr; <code>biofilm_hydroxyapatite_phase</code>
 : Released orthophosphate reacts with 10 mM or 1 mM CaCl2 (P-Ca 10:10 over 5-10 days or P-Ca 10:1 by day 10 at 28 degrees C) in the W3110 biofilm matrix (including 4% PFA/PBS-fixed biofilms in Figure S9 and hydrated samples in Figure 4B) to precipitate WAXS-assigned nanocrystalline hydroxyapatite, without direct OH/F/Cl occupancy measurement, fixation-free mass balance, or isolated whole-biofilm mineral recovery yield.[<a href="#source-zorzetto_2023"><code>zorzetto_2023</code></a>]      </li>
     </ul>
