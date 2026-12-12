@@ -58,9 +58,9 @@ def check_browser(url, expected):
             def matches(criteria):
                 wanted = sorted(slug for slug, vector in expected.items()
                                 if all(vector[i] == code for i, code in criteria.items()))
+                expect(page.locator('#record-count')).to_have_text(f'{len(wanted)} of {len(expected)} materials shown')
                 actual = rows.evaluate_all("rs => rs.map(r=>r.querySelector('a').pathname.split('/').pop().slice(0, -5))")
                 assert sorted(actual) == wanted
-                expect(page.locator('#record-count')).to_have_text(f'{len(wanted)} of {len(expected)} materials shown')
 
             for i, key in enumerate(KEYS):
                 for state, code in [('present', '+'), ('missing', '-')]:
