@@ -82,11 +82,11 @@
           <option value="crit-desc">Criticality (critical first)</option>
         </select>
       </div>
-      <details class="content-filters" data-state-labels='{"inapplicable": "Inapplicable", "missing": "Not recorded", "present": "Recorded", "unassessed": "Not assessed"}'>
+      <details class="content-filters">
         <summary>Record content</summary>
         <fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Criticality designations</span><select data-content-filter="criticality" name="content-criticality"><option value="">Any</option><option value="present">Recorded (12)</option><option value="missing">Not recorded (46)</option></select></label><label><span>IMA mineral symbol</span><select data-content-filter="symbol" name="content-symbol"><option value="">Any</option><option value="present">Recorded (0)</option><option value="missing">Not recorded (58)</option></select></label><label><span>Causal diagram</span><select data-content-filter="diagram" name="content-diagram"><option value="">Any</option><option value="present">Recorded (29)</option><option value="missing">Not recorded (29)</option></select></label></fieldset>
       </details>
-      <p id="content-unavailable" hidden>Content filters could not load. Search and other filters are available.</p>
+      <p id="content-unavailable" role="status" hidden></p>
       <button type="reset">Clear filters</button>
       <p id="record-count" role="status" aria-live="polite" style="margin: .2rem 0 0; font-size: .85rem; color: var(--muted);">58 materials</p>
       <p style="margin: .2rem 0 0; font-size: .82rem;"><a href="../index.json" download>Download index.json</a></p>
@@ -2091,7 +2091,6 @@
     </div>
   </div>
 </div>
-<script type="application/json" id="content-profile">{"features": [{"key": "criticality", "label": "Criticality designations", "short": "List"}, {"key": "symbol", "label": "IMA mineral symbol", "short": "IMA"}, {"key": "diagram", "label": "Causal diagram", "short": "Fig"}], "version": 1}</script>
 <script src="../record-facets.js" defer></script>
 <script src="../record-browser.js" defer></script></main>
 <footer>

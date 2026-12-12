@@ -5,6 +5,7 @@ Pass --check-site to verify the generated table, strip marks and linked detail s
 """
 
 import argparse
+import re
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -95,17 +96,54 @@ def check_browser(url, expected):
         degraded.route('**/record-facets.js', lambda route: route.abort())
         degraded.goto(url + '?content-diagram=present&from=retry')
         expect(degraded.locator('#content-unavailable')).to_be_visible()
+        expect(degraded.locator('#record-table tbody tr:visible')).to_have_count(0)
+        expect(degraded.locator('#record-count')).to_be_hidden()
         degraded.fill('#record-query', 'no-material-by-this-name')
-        expect(degraded.locator('#record-empty')).to_be_visible()
+        expect(degraded.locator('#record-empty')).to_be_hidden()
         assert 'content-diagram=present' in degraded.url
         degraded.locator('#record-filters [type=reset]').click()
         expect(degraded.locator('#record-empty')).to_be_hidden()
-        assert 'content-diagram' not in degraded.url and 'from=retry' in degraded.url
+        expect(degraded).to_have_url(url + '?from=retry')
         degraded.unroute('**/record-facets.js')
         degraded.reload()
         expect(degraded.locator('#record-count')).to_have_text(f'{len(expected)} of {len(expected)} materials shown')
         expect(degraded.locator('#content-unavailable')).to_be_hidden()
         degraded.close()
+        kind = min((ROOT / 'pages/kinds').glob('*.html'), key=lambda page: page.stat().st_size)
+        route_url = urljoin(url, 'kinds/' + kind.name)
+        for fault in ('invalid vector', 'missing control', 'missing panel', 'unknown bookmark'):
+            page = browser.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            if fault != 'unknown bookmark':
+                def change_document(route):
+                    response = route.fetch()
+                    if fault == 'invalid vector':
+                        pattern, replacement = r'data-content-vector="[+?/-]+"', 'data-content-vector="invalid"'
+                    elif fault == 'missing control':
+                        pattern, replacement = r'<label><span>IMA mineral symbol</span>.*?</label>', ''
+                    else:
+                        pattern, replacement = r'<details class="content-filters".*?</details>', ''
+                    html, changes = re.subn(pattern, replacement, response.text(), count=1, flags=re.S)
+                    assert changes == 1
+                    route.fulfill(response=response, body=html)
+                page.route(route_url + '*', change_document)
+            clean = route_url + '?ref=reader&content-layout=list'
+            signed = clean + '&content-symbol=' + ('future' if fault == 'unknown bookmark' else 'present')
+            page.goto(signed)
+            expect(page).to_have_url(signed)
+            expect(page.locator('#content-unavailable')).to_contain_text('selected content filters are unavailable')
+            expect(page.locator('#record-table tbody tr:visible')).to_have_count(0)
+            expect(page.locator('#record-count')).to_be_hidden()
+            page.get_by_role('button', name='Clear filters').click()
+            expect(page).to_have_url(clean)
+            expect(page.locator('#record-table tbody tr:visible').first).to_be_visible()
+            if fault == 'invalid vector':
+                expect(page.get_by_text('Content assessment unavailable', exact=True)).to_be_visible()
+            page.locator('#record-query').fill('no-record-by-this-name')
+            expect(page.locator('#record-empty')).to_be_visible()
+            assert not errors, errors
+            page.close()
         offline = browser.new_page(java_script_enabled=False)
         offline.goto(url)
         assert offline.locator('[data-content-vector] .mech-content-strip[aria-label]').count() == len(expected)
