@@ -6,7 +6,7 @@ Pass --check-site to verify the generated table, strip marks and linked detail s
 
 import argparse
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -18,17 +18,21 @@ KEYS = ('criticality', 'symbol', 'diagram')
 
 
 class MaterialRows(HTMLParser):
-    def __init__(self):
+    def __init__(self, material_prefix):
         super().__init__()
         self.rows = {}
         self.current = None
+        self.material_prefix = material_prefix
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'tr' and 'data-content-vector' in attrs:
             self.current = (attrs['data-content-vector'], {})
-        elif self.current and tag == 'a' and attrs.get('href', '').startswith('materials/'):
-            self.rows[Path(attrs['href']).stem] = self.current
+        elif self.current and tag == 'a':
+            slug = Path(attrs.get('href', '')).stem
+            assert attrs['href'] == self.material_prefix + slug + '.html', attrs['href']
+            assert slug not in self.rows, slug
+            self.rows[slug] = self.current
         elif self.current and 'data-feature' in attrs:
             self.current[1][attrs['data-feature']] = attrs['data-state']
 
@@ -87,8 +91,10 @@ def check_browser(url, expected):
             page.goto(url + '?content-diagram=unassessed')
             expect(page.locator('#record-empty')).to_be_visible()
             expect(page.locator('[data-content-filter="diagram"]')).to_have_value('unassessed')
+            expect(page.locator('option[data-bookmark]:checked')).to_have_count(1)
             page.locator('#record-filters [type=reset]').click()
             matches({})
+            expect(page.locator('option[data-bookmark]')).to_have_count(0)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert not errors, errors
             page.close()
@@ -160,15 +166,20 @@ def main():
     parser.add_argument('--url', help='Browse URL for Chrome checks')
     args = parser.parse_args()
     expected = {}
+    subsets = defaultdict(set)
     for file in sorted((ROOT / 'data/records').glob('*.yaml')):
         doc = yaml.load(file.read_bytes(), Loader=yaml.CSafeLoader)
         values = (doc.get('criticality'), doc.get('ima_symbol'), doc.get('causal_graphs'))
         expected[file.stem] = ''.join('+' if value else '-' for value in values)
+        subsets['kinds/' + doc.get('material_kind', 'other') + '.html'].add(file.stem)
+        for mechanism in doc.get('mechanisms') or []:
+            if mechanism.get('process'):
+                subsets['processes/' + mechanism['process'] + '.html'].add(file.stem)
     print(f'{len(expected)} material records')
     for i, key in enumerate(KEYS):
         print(key, dict(Counter(vector[i] for vector in expected.values())))
     if args.check_site:
-        reader = MaterialRows()
+        reader = MaterialRows('materials/')
         reader.feed((ROOT / 'pages/browse.html').read_text())
         assert reader.rows.keys() == expected.keys()
         for slug, vector in expected.items():
@@ -179,6 +190,18 @@ def main():
             assert ('<figure class="causal-diagram">' in detail) == (vector[2] == '+'), slug
             assert ('title="IMA Mineral Symbol"' in detail) == (vector[1] == '+'), slug
             assert ('<h2>Criticality Designations</h2>' in detail) == (vector[0] == '+'), slug
+        pages = ROOT / 'pages'
+        files = {path.relative_to(pages).as_posix()
+                 for folder in ('kinds', 'processes') for path in (pages / folder).glob('*.html')}
+        listed = set(re.findall(r'href="((?:kinds|processes)/[^"/]+\.html)"', (pages / 'index.html').read_text()))
+        assert listed and files == listed, files.symmetric_difference(listed)
+        for name in listed:
+            members = subsets[name]
+            assert members, name
+            subset = MaterialRows('../materials/')
+            subset.feed((pages / name).read_text())
+            assert subset.rows == {slug: reader.rows[slug] for slug in members}, name
+        print(f'{len(listed)} subset tables match their source membership, links and strips')
     if args.url:
         check_browser(args.url, expected)
 
