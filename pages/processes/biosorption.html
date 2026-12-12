@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biosorption Mechanisms · CMMMech</title>
 <link rel="stylesheet" href="../style.css">
-<script src="../theme-toggle.js"></script>
+<link rel="stylesheet" href="../record-facets.css"><script src="../theme-toggle.js"></script>
 </head>
 <body>
 <header>
@@ -82,6 +82,11 @@
           <option value="crit-desc">Criticality (critical first)</option>
         </select>
       </div>
+      <details class="content-filters" data-state-labels='{"inapplicable": "Inapplicable", "missing": "Not recorded", "present": "Recorded", "unassessed": "Not assessed"}'>
+        <summary>Record content</summary>
+        <fieldset class="mech-content-filters"><legend>Record content</legend><label><span>Criticality designations</span><select data-content-filter="criticality" name="content-criticality"><option value="">Any</option><option value="present">Recorded (10)</option><option value="missing">Not recorded (6)</option></select></label><label><span>IMA mineral symbol</span><select data-content-filter="symbol" name="content-symbol"><option value="">Any</option><option value="present">Recorded (0)</option><option value="missing">Not recorded (16)</option></select></label><label><span>Causal diagram</span><select data-content-filter="diagram" name="content-diagram"><option value="">Any</option><option value="present">Recorded (4)</option><option value="missing">Not recorded (12)</option></select></label></fieldset>
+      </details>
+      <p id="content-unavailable" hidden>Content filters could not load. Search and other filters are available.</p>
       <button type="reset">Clear filters</button>
       <p id="record-count" role="status" aria-live="polite" style="margin: .2rem 0 0; font-size: .85rem; color: var(--muted);">16 materials</p>
       <p style="margin: .2rem 0 0; font-size: .82rem;"><a href="../index.json" download>Download index.json</a></p>
@@ -89,6 +94,7 @@
   </aside>
 
   <div class="browse-main">
+    <div class="mech-content-legend"><p>List = Criticality designations · IMA = IMA mineral symbol · Fig = Causal diagram</p><p>+ Recorded · − Not recorded · ? Not assessed · / Inapplicable</p></div>
     <p id="record-empty" hidden>No materials match your query or filters. Clear filters to show all.</p>
 
     <div class="record-table-scroll" role="region" aria-label="Materials table" tabindex="0">
@@ -106,6 +112,7 @@
       </thead>
       <tbody>
         <tr data-name="birnessite"
+            data-content-vector="--+"
             data-kind="mineral"
             data-mechanisms="bioleaching biomineralization biosorption"
             data-mech-count="4"
@@ -114,6 +121,7 @@
             data-search="birnessite birnessite mineral birnessite is a layered manganese oxide mineral, listed as grandfathered in the september 2026 ima-cnmnc list with formula (na,ca,k)0.6(mn4+,mn3+)2o4(h2o)1.5. its composition and polytype vary. it is distinct from elemental manganese, mixed manganese ore and nodules, the buserite precursor used to prepare some synthetic analogues, and manganese oxalate products. the mechanisms below concern separately prepared synthetic sodium and cobalt-bearing forms, and a source-assigned poorly crystalline biogenic mn-oxide/fungal composite. they do not establish behavior for natural ore or every birnessite polytype. no criticality designation is inherited from manganese. bioleaching biomineralization biosorption aspergillus niger serpula himantioides paraconiothyrium sp. wl-2 ncbitaxon:5061 ncbitaxon:80602 ncbitaxon:443224 uniprotkb:a0a254tzw7 cexa_aspng citrate exporter a cexa interpro:ipr011701 interpro:ipr020846 interpro:ipr036259 pfam:pf07690 uniprotkb:a0a254tzw7 cexa_aspng citrate exporter a cexa interpro:ipr011701 interpro:ipr020846 interpro:ipr036259 pfam:pf07690 uniprotkb:g3y4n5 cexa_aspna citrate exporter a cexa interpro:ipr011701 interpro:ipr020846 interpro:ipr036259 pfam:pf07690 citrate exporter cexa (representative organic-acid efflux transporter) cexa uniprotkb:a0a254tzw7 cexa_aspng citrate exporter a cexa interpro:ipr011701 interpro:ipr020846 interpro:ipr036259 pfam:pf07690 diffusible fungal organic acids (agar surface ph lowered from 7.26 to 3.08 / 2.93) synthetic sodium birnessite (0.5% w/v in malt extract agar) recovered manganese oxalate crystals (lindbergite dihydrate and day-5 trihydrate in serpula arm) citrate exporter cexa (representative organic-acid efflux transporter) cexa uniprotkb:g3y4n5 cexa_aspna citrate exporter a cexa interpro:ipr011701 interpro:ipr020846 interpro:ipr036259 pfam:pf07690 uniprotkb:a0a254tzw7 cexa_aspng citrate exporter a cexa interpro:ipr011701 interpro:ipr020846 interpro:ipr036259 pfam:pf07690 fungal organic acids and agar acidification (day-14 surface ph 2.17 +/- 0.03) synthetic cobalt-bearing birnessite powder (0.2% w/v, &lt;90 um, 73.41% mno, 7.74% co) rosette-like lindbergite (mnc2o4·2h2o) solids with edxa-associated cobalt">
           <td>
             <a href="../materials/birnessite.html"><strong>Birnessite</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Recorded"><span data-feature="criticality" data-state="missing" aria-hidden="true" title="Criticality designations: Not recorded"><span class="mech-content-mark">−</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="present" aria-hidden="true" title="Causal diagram: Recorded"><span class="mech-content-mark">+</span>Fig</span></span></div>
             <p class="record-desc">Birnessite is a layered manganese oxide mineral, listed as grandfathered in the September 2026 IMA-CNMNC list with formula (Na,Ca,K)0.6(Mn4+,Mn3+)2O4(H2O)1.5. Its composition and polytype vary. It is distinct from elemental manganese, mixed manganese ore and nodules, the buserite precursor used to prepare some synthetic analogues, and manganese oxalate products. The mechanisms below concern separately prepared synthetic sodium and cobalt-bearing forms, and a source-assigned poorly crystalline biogenic Mn-oxide/fungal composite. They do not establish behavior for natural ore or every birnessite polytype. No criticality designation is inherited from manganese.</p>
           </td>
           <td>
@@ -142,6 +150,7 @@
           </td>
         </tr>
         <tr data-name="dysprosium"
+            data-content-vector="+--"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -150,6 +159,7 @@
             data-search="dysprosium dysprosium element the element dy, distinct from its dissolved ions, salts, magnets, minerals and waste streams. the dated us designation concerns the named dysprosium mineral commodity, without assigning criticality to every dy-bearing material. the mechanism records a laboratory study of dried brewing-yeast biomass with synthetic dy solutions; it does not establish recovery from actual industrial effluent or a purified dysprosium product. chebi:33377 dysprosium atom biosorption saccharomyces cerevisiae ncbitaxon:4932 united states of america usgs final list of critical minerals (critical)">
           <td>
             <a href="../materials/dysprosium.html"><strong>Dysprosium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">The element Dy, distinct from its dissolved ions, salts, magnets, minerals and waste streams. The dated US designation concerns the named dysprosium mineral commodity, without assigning criticality to every Dy-bearing material. The mechanism records a laboratory study of dried brewing-yeast biomass with synthetic Dy solutions; it does not establish recovery from actual industrial effluent or a purified dysprosium product.</p>
           </td>
           <td>
@@ -177,6 +187,7 @@
           </td>
         </tr>
         <tr data-name="electroplating-bath effluents"
+            data-content-vector="---"
             data-kind="secondary_resource"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -185,6 +196,7 @@
             data-search="electroplating-bath effluents electroplating-bath-effluents secondary_resource metal-bearing liquids originating from industrial electroplating baths, represented by five cu, ni, pd and au bath effluents supplied by galvanica aricci srl, ghisalba, italy, in ciani et al. (2026). these compositionally different process liquids are distinct from electroplating wastewater-treatment sludge, metallic electroforming scrap and laboratory metal-salt solutions. the study&#39;s ni(1)+cu mixture is an experimental combination of two supplied liquids, not a sixth independently sampled waste stream. no criticality designation is inherited from constituent metals. biosorption dactylococcopsis salina 16som2 cyanothece sp. ce4 ncbitaxon:3045848 ncbitaxon:3045849">
           <td>
             <a href="../materials/electroplating-bath-effluents.html"><strong>Electroplating-bath effluents</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="missing" aria-hidden="true" title="Criticality designations: Not recorded"><span class="mech-content-mark">−</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">Metal-bearing liquids originating from industrial electroplating baths, represented by five Cu, Ni, Pd and Au bath effluents supplied by Galvanica Aricci Srl, Ghisalba, Italy, in Ciani et al. (2026). These compositionally different process liquids are distinct from electroplating wastewater-treatment sludge, metallic electroforming scrap and laboratory metal-salt solutions. The study&#39;s Ni(1)+Cu mixture is an experimental combination of two supplied liquids, not a sixth independently sampled waste stream. No criticality designation is inherited from constituent metals.</p>
           </td>
           <td>
@@ -210,6 +222,7 @@
           </td>
         </tr>
         <tr data-name="europium"
+            data-content-vector="+--"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -218,6 +231,7 @@
             data-search="europium europium element the element eu, distinct from eu(iii), europium nitrate, oxides, mineral species and waste streams. the dated us designation concerns the named europium mineral commodity and does not transfer criticality to every eu-bearing material. laboratory evidence below concerns cyanobacterial culture-associated removal from synthetic solutions; it does not establish selective extraction, a purified product or industrial deployment. chebi:32999 europium atom biosorption anabaena sp. sag 12.82 ncbitaxon:1840102 united states of america usgs final list of critical minerals (critical)">
           <td>
             <a href="../materials/europium.html"><strong>Europium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">The element Eu, distinct from Eu(III), europium nitrate, oxides, mineral species and waste streams. The dated US designation concerns the named europium mineral commodity and does not transfer criticality to every Eu-bearing material. Laboratory evidence below concerns cyanobacterial culture-associated removal from synthetic solutions; it does not establish selective extraction, a purified product or industrial deployment.</p>
           </td>
           <td>
@@ -245,6 +259,7 @@
           </td>
         </tr>
         <tr data-name="indium"
+            data-content-vector="+--"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -253,6 +268,7 @@
             data-search="indium indium element the element in, distinct from indium ions, salts, indium tin oxide and indium-bearing minerals or waste streams. the dated us designation concerns the named indium mineral commodity. the mechanism describes laboratory biosorption from synthetic solutions by prepared mixed microalgal biomass; it does not establish treatment of an actual indium waste stream or recovery of an isolated indium product. chebi:30430 indium atom biosorption united states of america usgs final list of critical minerals (critical)">
           <td>
             <a href="../materials/indium.html"><strong>Indium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">The element In, distinct from indium ions, salts, indium tin oxide and indium-bearing minerals or waste streams. The dated US designation concerns the named indium mineral commodity. The mechanism describes laboratory biosorption from synthetic solutions by prepared mixed microalgal biomass; it does not establish treatment of an actual indium waste stream or recovery of an isolated indium product.</p>
           </td>
           <td>
@@ -278,6 +294,7 @@
           </td>
         </tr>
         <tr data-name="iridium"
+            data-content-vector="+--"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -286,6 +303,7 @@
             data-search="iridium iridium element iridium (ir), distinct from experimental hexachloroiridate(iv), metallic alloys and iridium-bearing ores or waste streams. the us 2025 list names iridium individually; this designation is mapped to the element without extending it to every ir-bearing material. curated evidence concerns laboratory adsorption and desorption using lyophilized unicellular algal biomass in synthetic solutions, not reduction to ir metal or deployment. chebi:49666 iridium atom biosorption galdieria javensis ncbitaxon:3569544 united states of america u.s. department of the interior final list of critical minerals (critical)">
           <td>
             <a href="../materials/iridium.html"><strong>Iridium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">Iridium (Ir), distinct from experimental hexachloroiridate(IV), metallic alloys and iridium-bearing ores or waste streams. The US 2025 list names iridium individually; this designation is mapped to the element without extending it to every Ir-bearing material. Curated evidence concerns laboratory adsorption and desorption using lyophilized unicellular algal biomass in synthetic solutions, not reduction to Ir metal or deployment.</p>
           </td>
           <td>
@@ -313,6 +331,7 @@
           </td>
         </tr>
         <tr data-name="lutetium"
+            data-content-vector="+-+"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -321,6 +340,7 @@
             data-search="lutetium lutetium element lutetium is the element lu, represented here by its neutral-atom identity, distinct from dissolved lu(iii), chloride feed, host minerals and mixed rare-earth commodities. the united states designation refers to the named element in the final 2025 list of critical minerals. a laboratory mixed-chloride experiment supports lutetium biosorption associated with washed bacillus subtilis biomass; it does not establish a purified lutetium product or industrial recovery. chebi:33382 lutetium atom biosorption bacillus subtilis ncbitaxon:1423 uniprotkb:o34952 ltas2_bacsu lipoteichoic acid synthase 2 ltas2 ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:q797b3 ltas1_bacsu lipoteichoic acid synthase 1 ltas1 ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:p54496 yqgs_bacsu minor lipoteichoic acid synthase yqgs yqgs ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:o32206 yvgj_bacsu putative lipoteichoic acid primase yvgj yvgj ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:p13485 tagf_bacsu teichoic acid poly(glycerol phosphate) polymerase tagf ec:2.7.8.12 interpro:ipr007554 interpro:ipr043148 interpro:ipr043149 interpro:ipr051612 pfam:pf04464 go:0005886 plasma membrane go:0047355 cdp-glycerol glycerophosphotransferase activity reviewed swiss-prot bacillus subtilis str. 168 lipoteichoic acid synthases (ltas2, ltas1, yqgs, yvgj) and wall teichoic acid polymerase tagf (tagf) ltas2 uniprotkb:o34952 ltas2_bacsu lipoteichoic acid synthase 2 ltas2 ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:q797b3 ltas1_bacsu lipoteichoic acid synthase 1 ltas1 ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:p54496 yqgs_bacsu minor lipoteichoic acid synthase yqgs yqgs ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:o32206 yvgj_bacsu putative lipoteichoic acid primase yvgj yvgj ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:p13485 tagf_bacsu teichoic acid poly(glycerol phosphate) polymerase tagf ec:2.7.8.12 interpro:ipr007554 interpro:ipr043148 interpro:ipr043149 interpro:ipr051612 pfam:pf04464 go:0005886 plasma membrane go:0047355 cdp-glycerol glycerophosphotransferase activity washed b. subtilis atcc 7003 cell-envelope surface (fp medium at 30 c, 120 rpm, 2-4 d; washed twice in acidified water; 5 g dry biomass/l) eight-ree acidic chloride solution (la, ce, nd, gd, dy, er, yb, lu at 15 umol/l each, ph 2.5 hcl, room temperature, 5 g dry biomass/l) biomass-associated lutetium depletion (74% control-relative lu biosorption at 2 and 4 h in table s1 experiment 2 / figure 2a) united states final 2025 list of critical minerals (critical)">
           <td>
             <a href="../materials/lutetium.html"><strong>Lutetium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="present" aria-hidden="true" title="Causal diagram: Recorded"><span class="mech-content-mark">+</span>Fig</span></span></div>
             <p class="record-desc">Lutetium is the element Lu, represented here by its neutral-atom identity, distinct from dissolved Lu(III), chloride feed, host minerals and mixed rare-earth commodities. The United States designation refers to the named element in the Final 2025 List of Critical Minerals. A laboratory mixed-chloride experiment supports lutetium biosorption associated with washed Bacillus subtilis biomass; it does not establish a purified lutetium product or industrial recovery.</p>
           </td>
           <td>
@@ -348,6 +368,7 @@
           </td>
         </tr>
         <tr data-name="neodymium"
+            data-content-vector="+-+"
             data-kind="element"
             data-mechanisms="bioleaching biosorption"
             data-mech-count="2"
@@ -356,6 +377,7 @@
             data-search="neodymium neodymium element the element nd. the identifier grounds the element, not an nd(iii) ion, mineral species, magnet alloy, or discarded magnet. the us designation below concerns the named neodymium mineral commodity in the separate 2022 and 2025 lists; these dated designations do not assign criticality to every nd-bearing resource. the mechanisms distinguish biosorption from microbial production of a lixiviant that releases nd from a synthetic phosphate substrate. chebi:33372 neodymium atom bioleaching biosorption chlorella vulgaris gluconobacter oxydans ncbitaxon:3077 ncbitaxon:442 uniprotkb:p27175 dhg_gluox quinoprotein glucose dehydrogenase gdh ec:1.1.5.2 interpro:ipr018391 interpro:ipr017511 interpro:ipr002372 interpro:ipr011047 interpro:ipr001479 pfam:pf01011 uniprotkb:q9l3b2 pqqc_gluox pyrroloquinoline-quinone synthase pqqc ec:1.3.3.11 interpro:ipr016084 interpro:ipr011845 interpro:ipr039068 interpro:ipr004305 pfam:pf03070 uniprotkb:q5fqk7 q5fqk7_gluox putative oxidoreductase gox1598 ec:1.1.1.- interpro:ipr050523 interpro:ipr036812 interpro:ipr023210 pfam:pf00248 uniprotkb:q5fry1 q5fry1_gluox glycine cleavage system h protein gcvh interpro:ipr003016 interpro:ipr000089 interpro:ipr002930 interpro:ipr033753 interpro:ipr017453 interpro:ipr011053 pfam:pf01597 pqqc pyrroloquinoline-quinone synthase pqqc uniprotkb:q9l3b2 pqqc_gluox pyrroloquinoline-quinone synthase pqqc ec:1.3.3.11 interpro:ipr016084 interpro:ipr011845 interpro:ipr039068 interpro:ipr004305 pfam:pf03070 gdh membrane-bound pqq-dependent glucose dehydrogenase gdh uniprotkb:p27175 dhg_gluox quinoprotein glucose dehydrogenase gdh ec:1.1.5.2 interpro:ipr018391 interpro:ipr017511 interpro:ipr002372 interpro:ipr011047 interpro:ipr001479 pfam:pf01011 gox1598 (go_1598 putative oxidoreductase) gox1598 uniprotkb:q5fqk7 q5fqk7_gluox putative oxidoreductase gox1598 ec:1.1.1.- interpro:ipr050523 interpro:ipr036812 interpro:ipr023210 pfam:pf00248 gcvh (go_1096 glycine cleavage system h protein) gcvh uniprotkb:q5fry1 q5fry1_gluox glycine cleavage system h protein gcvh interpro:ipr003016 interpro:ipr000089 interpro:ipr002930 interpro:ipr033753 interpro:ipr017453 interpro:ipr011053 pfam:pf01597 extracellular gluconic acid and organic-acid biolixiviant synthetic mon2 mixed monazite-(nd) and rhabdophane-(nd) phosphate powder solubilized nd(iii) in aqueous leachate united states of america usgs final list of critical minerals (critical); united states of america usgs final list of critical minerals (critical); european union regulation (eu) 2024/1252, annex ii, section 1(r), light rare earth elements (neodymium membership documented in ec2017_groups) (critical)">
           <td>
             <a href="../materials/neodymium.html"><strong>Neodymium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="present" aria-hidden="true" title="Causal diagram: Recorded"><span class="mech-content-mark">+</span>Fig</span></span></div>
             <p class="record-desc">The element Nd. The identifier grounds the element, not an Nd(III) ion, mineral species, magnet alloy, or discarded magnet. The US designation below concerns the named neodymium mineral commodity in the separate 2022 and 2025 lists; these dated designations do not assign criticality to every Nd-bearing resource. The mechanisms distinguish biosorption from microbial production of a lixiviant that releases Nd from a synthetic phosphate substrate.</p>
           </td>
           <td>
@@ -385,6 +407,7 @@
           </td>
         </tr>
         <tr data-name="rhenium"
+            data-content-vector="+--"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -393,6 +416,7 @@
             data-search="rhenium rhenium element rhenium (re), represented as an element distinct from its ions, compounds, isotopes, host minerals, alloys and commodity streams. the us 2025 designation names the rhenium commodity and does not designate every compound or host material. a laboratory batch study tested inactive brewer&#39;s yeast biomass for rhenium association from synthetic perrhenate solutions. this biosorption record does not assert microbial rhenium reduction or isolated-metal recovery. chebi:49882 rhenium atom biosorption saccharomyces cerevisiae ncbitaxon:4932 united states of america u.s. department of the interior final list of critical minerals (critical)">
           <td>
             <a href="../materials/rhenium.html"><strong>Rhenium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">Rhenium (Re), represented as an element distinct from its ions, compounds, isotopes, host minerals, alloys and commodity streams. The US 2025 designation names the rhenium commodity and does not designate every compound or host material. A laboratory batch study tested inactive brewer&#39;s yeast biomass for rhenium association from synthetic perrhenate solutions. This biosorption record does not assert microbial rhenium reduction or isolated-metal recovery.</p>
           </td>
           <td>
@@ -420,6 +444,7 @@
           </td>
         </tr>
         <tr data-name="samarium"
+            data-content-vector="+--"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -428,6 +453,7 @@
             data-search="samarium samarium element the element sm, distinct from sm(iii), samarium nitrate, mineral species, alloys and waste streams. the dated us designation concerns the named samarium mineral commodity, without assigning that designation to every sm-bearing material. the mechanism concerns laboratory culture-associated depletion from a synthetic solution and qualitative biomass enrichment, not a purified samarium product or industrial process. chebi:33374 samarium atom biosorption anabaena cylindrica pcc 7122 ncbitaxon:272123 united states of america usgs final list of critical minerals (critical)">
           <td>
             <a href="../materials/samarium.html"><strong>Samarium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">The element Sm, distinct from Sm(III), samarium nitrate, mineral species, alloys and waste streams. The dated US designation concerns the named samarium mineral commodity, without assigning that designation to every Sm-bearing material. The mechanism concerns laboratory culture-associated depletion from a synthetic solution and qualitative biomass enrichment, not a purified samarium product or industrial process.</p>
           </td>
           <td>
@@ -455,6 +481,7 @@
           </td>
         </tr>
         <tr data-name="seawater"
+            data-content-vector="---"
             data-kind="primary_resource"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -463,6 +490,7 @@
             data-search="seawater seawater primary_resource naturally occurring marine saline water considered as a dissolved-material extraction feed. it is a variable aqueous resource, distinct from elemental uranium, a mineral species, a manufactured salt product and desalination concentrate. the curated study used natural seawater in a laboratory dialysis experiment with nutrient-supported bacterial growth. its composition and response do not define all seawater. no criticality designation or external material identifier is inferred from its constituents. biosorption bacillus velezensis ncbitaxon:492670">
           <td>
             <a href="../materials/seawater.html"><strong>Seawater</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="missing" aria-hidden="true" title="Criticality designations: Not recorded"><span class="mech-content-mark">−</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">Naturally occurring marine saline water considered as a dissolved-material extraction feed. It is a variable aqueous resource, distinct from elemental uranium, a mineral species, a manufactured salt product and desalination concentrate. The curated study used natural seawater in a laboratory dialysis experiment with nutrient-supported bacterial growth. Its composition and response do not define all seawater. No criticality designation or external material identifier is inferred from its constituents.</p>
           </td>
           <td>
@@ -487,6 +515,7 @@
           </td>
         </tr>
         <tr data-name="spent ndfeb permanent magnets"
+            data-content-vector="---"
             data-kind="secondary_resource"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -495,6 +524,7 @@
             data-search="spent ndfeb permanent magnets spent-ndfeb-magnets secondary_resource discarded neodymium-iron-boron permanent-magnet material considered as a secondary resource, distinct from the neodymium element, a fixed-purity nd2fe14b compound, all rare-earth magnets, and the broader commodity grouping of raw materials for permanent magnets. actual feeds can contain other rare earths, alloying elements, coatings and impurities; no universal composition is assigned. riano and binnemans document an end-of-life ndfeb feed. the microbial-origin biomass assay curated here instead used chemically prepared hard-disk-magnet leachate; its precise device history and waste collection provenance were not reported. this is the same kucuker experiment represented under neodymium, not an independent replication or a criticality designation inherited from its constituent elements. biosorption chlorella vulgaris ncbitaxon:3077">
           <td>
             <a href="../materials/spent-ndfeb-magnets.html"><strong>Spent NdFeB permanent magnets</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="missing" aria-hidden="true" title="Criticality designations: Not recorded"><span class="mech-content-mark">−</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">Discarded neodymium-iron-boron permanent-magnet material considered as a secondary resource, distinct from the neodymium element, a fixed-purity Nd2Fe14B compound, all rare-earth magnets, and the broader commodity grouping of raw materials for permanent magnets. Actual feeds can contain other rare earths, alloying elements, coatings and impurities; no universal composition is assigned. Riano and Binnemans document an end-of-life NdFeB feed. The microbial-origin biomass assay curated here instead used chemically prepared hard-disk-magnet leachate; its precise device history and waste collection provenance were not reported. This is the same Kucuker experiment represented under neodymium, not an independent replication or a criticality designation inherited from its constituent elements.</p>
           </td>
           <td>
@@ -519,6 +549,7 @@
           </td>
         </tr>
         <tr data-name="tannery wastewater"
+            data-content-vector="---"
             data-kind="secondary_resource"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -527,6 +558,7 @@
             data-search="tannery wastewater tannery-wastewater secondary_resource aqueous waste streams from tanning operations, represented here by conventionally treated effluent from the acque del chiampo plant in arzignano, italy. this heterogeneous secondary resource is distinct from wastewater-treatment sludge, chromium-tanned leather shavings, synthetic chromium solutions and elemental chromium. the accepted laboratory study concerns further removal of residual source-assigned cr(iii) using dead fungal biomass; composition and performance are specific to the tested feeds. no constituent criticality is inherited. biosorption cunninghamella elegans ncbitaxon:4853">
           <td>
             <a href="../materials/tannery-wastewater.html"><strong>Tannery wastewater</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="missing" aria-hidden="true" title="Criticality designations: Not recorded"><span class="mech-content-mark">−</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">Aqueous waste streams from tanning operations, represented here by conventionally treated effluent from the Acque del Chiampo plant in Arzignano, Italy. This heterogeneous secondary resource is distinct from wastewater-treatment sludge, chromium-tanned leather shavings, synthetic chromium solutions and elemental chromium. The accepted laboratory study concerns further removal of residual source-assigned Cr(III) using dead fungal biomass; composition and performance are specific to the tested feeds. No constituent criticality is inherited.</p>
           </td>
           <td>
@@ -551,6 +583,7 @@
           </td>
         </tr>
         <tr data-name="terbium"
+            data-content-vector="+--"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -559,6 +592,7 @@
             data-search="terbium terbium element the element tb, distinct from its dissolved ions, salts, host minerals, phosphors and waste streams. the dated us designation concerns the named terbium mineral commodity; it does not assign criticality to every tb-bearing material. the curated mechanism is a laboratory screening observation using lyophilized cyanobacterial biomass and a synthetic terbium solution, without demonstrated isolated-product recovery. chebi:33376 terbium atom biosorption synechococcus elongatus utex 2973 ncbitaxon:1350461 united states of america usgs final list of critical minerals (critical)">
           <td>
             <a href="../materials/terbium.html"><strong>Terbium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">The element Tb, distinct from its dissolved ions, salts, host minerals, phosphors and waste streams. The dated US designation concerns the named terbium mineral commodity; it does not assign criticality to every Tb-bearing material. The curated mechanism is a laboratory screening observation using lyophilized cyanobacterial biomass and a synthetic terbium solution, without demonstrated isolated-product recovery.</p>
           </td>
           <td>
@@ -586,6 +620,7 @@
           </td>
         </tr>
         <tr data-name="thulium"
+            data-content-vector="+-+"
             data-kind="element"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -594,6 +629,7 @@
             data-search="thulium thulium element thulium is the element tm, represented by its neutral-atom identity and distinct from tm(iii) chloride solutions, mineral hosts and rare-earth commodities. it is named in the united states final 2025 list of critical minerals. prepared bacillus subtilis cell powders provide laboratory evidence for thulium biosorption and subsequent acidic elution, without an isolated pure-metal yield or demonstrated industrial process. chebi:33380 thulium atom biosorption bacillus subtilis subsp. subtilis str. 168 ncbitaxon:224308 uniprotkb:o34952 ltas2_bacsu lipoteichoic acid synthase 2 ltas2 ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:q797b3 ltas1_bacsu lipoteichoic acid synthase 1 ltas1 ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:p54496 yqgs_bacsu minor lipoteichoic acid synthase yqgs yqgs ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:o32206 yvgj_bacsu putative lipoteichoic acid primase yvgj yvgj ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 lipoteichoic acid synthases ltas2 (yfni), ltas1 (yfle), yqgs, and yvgj ltas2 uniprotkb:o34952 ltas2_bacsu lipoteichoic acid synthase 2 ltas2 ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:q797b3 ltas1_bacsu lipoteichoic acid synthase 1 ltas1 ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:p54496 yqgs_bacsu minor lipoteichoic acid synthase yqgs yqgs ec:2.7.8.46 interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 uniprotkb:o32206 yvgj_bacsu putative lipoteichoic acid primase yvgj yvgj ec:2.7.8.- interpro:ipr000917 interpro:ipr012160 interpro:ipr017850 interpro:ipr050448 interpro:ipr060270 pfam:pf00884 pfam:pf27449 cell-envelope poly(glycerol-phosphate) lipoteichoic acid binding sites dissolved tm(iii) cation cell-surface phosphate-coordinated tm(iii) complex united states final 2025 list of critical minerals (critical)">
           <td>
             <a href="../materials/thulium.html"><strong>Thulium</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Recorded"><span data-feature="criticality" data-state="present" aria-hidden="true" title="Criticality designations: Recorded"><span class="mech-content-mark">+</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="present" aria-hidden="true" title="Causal diagram: Recorded"><span class="mech-content-mark">+</span>Fig</span></span></div>
             <p class="record-desc">Thulium is the element Tm, represented by its neutral-atom identity and distinct from Tm(III) chloride solutions, mineral hosts and rare-earth commodities. It is named in the United States Final 2025 List of Critical Minerals. Prepared Bacillus subtilis cell powders provide laboratory evidence for thulium biosorption and subsequent acidic elution, without an isolated pure-metal yield or demonstrated industrial process.</p>
           </td>
           <td>
@@ -621,6 +657,7 @@
           </td>
         </tr>
         <tr data-name="titanogypsum"
+            data-content-vector="---"
             data-kind="secondary_resource"
             data-mechanisms="biosorption"
             data-mech-count="1"
@@ -629,6 +666,7 @@
             data-search="titanogypsum titanogypsum secondary_resource heterogeneous solid residue described by the source as titanium gypsum or titanogypsum from titanium-dioxide production. the curated feed is a real taizhou, jiangsu plant waste, distinct from natural gypsum, titanium dioxide, phosphogypsum from phosphoric-acid manufacture and a purified calcium-sulfate product. its unusual reported bulk composition and mixed phase assignments are retained rather than imposing pure-gypsum stoichiometry. laboratory culture-associated redistribution of fluorine does not establish recovery of a fluorine product, a safe agricultural amendment or industrial deployment. no constituent-element criticality is inherited. biosorption rhodotorula mucilaginosa ncbitaxon:5537">
           <td>
             <a href="../materials/titanogypsum.html"><strong>Titanogypsum</strong></a>
+            <div><span class="mech-content-strip" role="img" aria-label="Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded"><span data-feature="criticality" data-state="missing" aria-hidden="true" title="Criticality designations: Not recorded"><span class="mech-content-mark">−</span>List</span><span data-feature="symbol" data-state="missing" aria-hidden="true" title="IMA mineral symbol: Not recorded"><span class="mech-content-mark">−</span>IMA</span><span data-feature="diagram" data-state="missing" aria-hidden="true" title="Causal diagram: Not recorded"><span class="mech-content-mark">−</span>Fig</span></span></div>
             <p class="record-desc">Heterogeneous solid residue described by the source as titanium gypsum or titanogypsum from titanium-dioxide production. The curated feed is a real Taizhou, Jiangsu plant waste, distinct from natural gypsum, titanium dioxide, phosphogypsum from phosphoric-acid manufacture and a purified calcium-sulfate product. Its unusual reported bulk composition and mixed phase assignments are retained rather than imposing pure-gypsum stoichiometry. Laboratory culture-associated redistribution of fluorine does not establish recovery of a fluorine product, a safe agricultural amendment or industrial deployment. No constituent-element criticality is inherited.</p>
           </td>
           <td>
@@ -657,6 +695,8 @@
     </div>
   </div>
 </div>
+<script type="application/json" id="content-profile">{"features": [{"key": "criticality", "label": "Criticality designations", "short": "List"}, {"key": "symbol", "label": "IMA mineral symbol", "short": "IMA"}, {"key": "diagram", "label": "Causal diagram", "short": "Fig"}], "version": 1}</script>
+<script src="../record-facets.js" defer></script>
 <script src="../record-browser.js" defer></script></main>
 <footer>
   <p><strong>CMMMech</strong> · Critical Materials and Minerals Mechanism Ontology · data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE-CODE">BSD-3-Clause</a> · <a href="../index.json" download>Download index.json</a> · <a href="../corpus_map.json" download>Download corpus_map.json</a> · <a href="https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml">LinkML schema</a> · generated by <code>scripts/render_pages.py</code> (713 materials · 609 mechanisms · latest curation 2026-11-11 · corpus digest <code>ca4e8e5f93ec</code>)</p>

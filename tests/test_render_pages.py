@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -19,6 +21,11 @@ PAGES_DIR = render_pages.PAGES_DIR
 RECORDS_DIR = render_pages.RECORDS_DIR
 REPO_ROOT = render_pages.REPO_ROOT
 render_main = render_pages.main
+
+
+def test_record_content_matches_each_source_and_rendered_detail():
+    subprocess.run([sys.executable, "scripts/adhoc/check_material_content.py", "--check-site"],
+                   cwd=ROOT, check=True)
 
 
 def test_site_pages_exist_and_match_corpus():

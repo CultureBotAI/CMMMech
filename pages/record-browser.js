@@ -3,6 +3,16 @@
   'use strict';
   var form = document.getElementById('record-filters');
   if (!form) return;
+  var panel = form.querySelector('.content-filters');
+  var profile = document.getElementById('content-profile');
+  var content = panel && profile && window.MechContentFacets &&
+    window.MechContentFacets.create(JSON.parse(profile.textContent));
+  var controls = content ? Array.from(panel.querySelectorAll('[data-content-filter]')) : [];
+  var labels = content ? JSON.parse(panel.dataset.stateLabels) : {};
+  if (panel && !content) {
+    panel.hidden = true;
+    document.getElementById('content-unavailable').hidden = false;
+  }
   var query = document.getElementById('record-query');
   var kind = document.getElementById('record-kind');
   var mechanism = document.getElementById('record-mechanism');
@@ -12,11 +22,13 @@
   var empty = document.getElementById('record-empty');
   var tbody = document.querySelector('#record-table tbody');
   var rows = Array.from(document.querySelectorAll('#record-table tbody tr')).map(function (row, idx) {
+    var strip = row.querySelector('.mech-content-strip');
     return {
       row: row,
       idx: idx,
       name: row.dataset.name || (row.textContent || '').trim().toLowerCase(),
-      text: (row.textContent + ' ' + (row.dataset.search || '')).toLowerCase(),
+      text: (row.textContent.replace(strip ? strip.textContent : '', '') + ' ' + (row.dataset.search || '')).toLowerCase(),
+      vector: row.dataset.contentVector,
       kind: row.dataset.kind || '',
       mechanism: (row.dataset.mechanisms || '').split(' '),
       mechCount: parseInt(row.dataset.mechCount || '0', 10) || 0,
@@ -27,6 +39,12 @@
 
   function readUrlParams() {
     var params = new URLSearchParams(window.location.search);
+    controls.forEach(function (control) {
+      var state = params.get('content-' + control.dataset.contentFilter);
+      control.value = Object.hasOwn(labels, state) ? state : '';
+      if (control.selectedIndex < 0) control.add(new Option(labels[state] + ' (0)', state, false, true));
+      if (control.value) control.closest('details').open = true;
+    });
     if (query && params.has('q')) query.value = params.get('q') || '';
     if (kind && params.has('kind')) kind.value = params.get('kind') || '';
     if (mechanism && params.has('process')) mechanism.value = params.get('process') || '';
@@ -42,6 +60,11 @@
     var mVal = mechanism ? mechanism.value : '';
     var cVal = criticality ? criticality.value : '';
     var sVal = sortSelect ? sortSelect.value : 'name-asc';
+    controls.forEach(function (control) {
+      var key = 'content-' + control.dataset.contentFilter;
+      if (control.value) params.set(key, control.value);
+      else params.delete(key);
+    });
 
     if (qVal) params.set('q', qVal); else params.delete('q');
     if (kVal) params.set('kind', kVal); else params.delete('kind');
@@ -80,6 +103,11 @@
     var selectedCrit = criticality ? criticality.value : '';
     var selectedSort = sortSelect ? sortSelect.value : 'name-asc';
     var visible = 0;
+    var selection = {};
+    controls.forEach(function (control) {
+      if (control.value) selection[control.dataset.contentFilter] = control.value;
+    });
+    var matchesContent = content && content.matching(selection);
 
     sortRows(selectedSort);
 
@@ -89,7 +117,7 @@
       var matchMech = !selectedMech || r.mechanism.indexOf(selectedMech) !== -1;
       var matchCrit = !selectedCrit || (selectedCrit === 'critical' ? r.critical === 'true' : r.critical !== 'true');
 
-      var match = matchText && matchKind && matchMech && matchCrit;
+      var match = matchText && matchKind && matchMech && matchCrit && (!content || matchesContent(r.vector));
       r.row.hidden = !match;
       if (match) visible += 1;
     });
