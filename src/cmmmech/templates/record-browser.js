@@ -163,9 +163,10 @@
     }
     if (unavailable) {
       unavailable.hidden = Boolean(content) && !blocked;
-      unavailable.textContent = blocked
+      var message = blocked
         ? 'Results for the selected content filters are unavailable. Clear the filters to browse all materials.'
         : 'Content filters are unavailable. Search and other filters are available.';
+      if (unavailable.textContent !== message) unavailable.textContent = message;
     }
     syncUrlParams();
   }

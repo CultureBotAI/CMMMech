@@ -104,8 +104,14 @@ def check_browser(url, expected):
         expect(degraded.locator('#content-unavailable')).to_be_visible()
         expect(degraded.locator('#record-table tbody tr:visible')).to_have_count(0)
         expect(degraded.locator('#record-count')).to_be_hidden()
+        degraded.locator('#content-unavailable').evaluate("""node => {
+          window.statusChanges = 0;
+          new MutationObserver(changes => window.statusChanges += changes.length)
+              .observe(node, {childList: true, characterData: true, subtree: true});
+        }""")
         degraded.fill('#record-query', 'no-material-by-this-name')
         expect(degraded.locator('#record-empty')).to_be_hidden()
+        assert degraded.evaluate('window.statusChanges') == 0
         assert 'content-diagram=present' in degraded.url
         degraded.locator('#record-filters [type=reset]').click()
         expect(degraded.locator('#record-empty')).to_be_hidden()
