@@ -134,7 +134,16 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   form.addEventListener('input', apply);
   form.addEventListener('change', apply);
-  form.addEventListener('reset', function () { setTimeout(apply, 0); });
+  form.addEventListener('reset', function () {
+    if (panel && !content) {
+      var url = new URL(window.location.href);
+      panel.querySelectorAll('[data-content-filter]').forEach(function (control) {
+        url.searchParams.delete(control.name);
+      });
+      window.history.replaceState(null, '', url);
+    }
+    setTimeout(apply, 0);
+  });
   form.hidden = false;
   readUrlParams();
   window.addEventListener('pageshow', function () {
