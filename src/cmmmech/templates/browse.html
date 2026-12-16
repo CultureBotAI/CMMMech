@@ -7,6 +7,7 @@
 </div>
 
 <h1>{{ heading | default("Browse Critical Materials and Minerals") }}</h1>
+{% if not root %}<p><a href="{{ root }}catalogue-tree.html">Explore the material tree</a></p>{% endif %}
 {% if lede %}
 <p class="lede">{{ lede }}</p>
 {% else %}

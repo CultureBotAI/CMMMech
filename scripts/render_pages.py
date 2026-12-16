@@ -367,6 +367,9 @@ def render(out_dir: Path) -> None:
     )
     (out_dir / "index.html").write_text(index_html, encoding="utf-8")
 
+    (out_dir / "catalogue-tree.html").write_text(
+        env.get_template("catalogue-tree.html").render(root=""), encoding="utf-8"
+    )
     # Render browse.html
     browse_html = env.get_template("browse.html").render(
         root="",
@@ -467,6 +470,7 @@ def render(out_dir: Path) -> None:
     # Write index.json
     index_json_data = [
         {
+            "id": r["raw_doc"]["id"],
             "slug": r["slug"],
             "name": r["name"],
             "material_kind": r["material_kind"],
