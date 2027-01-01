@@ -211,6 +211,7 @@ def prepare_record_data(path: Path, doc: dict[str, Any]) -> dict[str, Any]:
             evidence_boundary = ctx[:120] + ("…" if len(ctx) > 120 else "")
             break
 
+    history = doc.get("curation_history") or []
     return {
         "slug": slug,
         "name": name,
@@ -227,7 +228,11 @@ def prepare_record_data(path: Path, doc: dict[str, Any]) -> dict[str, Any]:
         "mechanism_processes": mechanism_processes,
         "organisms": organisms,
         "sources": doc.get("sources") or [],
-        "curation_history": doc.get("curation_history") or [],
+        "curation_history": history,
+        "latest_curation": max(
+            (str(event["timestamp"])[:10] for event in history if event.get("timestamp")),
+            default="",
+        ),
         "page": f"materials/{slug}.html",
         "search_text": search_text,
         "evidence_boundary": evidence_boundary,
@@ -282,15 +287,7 @@ def render(out_dir: Path) -> None:
     materials_with_mechs = sum(1 for r in records_data if r["mechanisms"])
     critical_materials_count = sum(1 for r in records_data if r["is_critical"])
 
-    latest_curation = max(
-        (
-            str(ch.get("timestamp", ""))[:10]
-            for r in records_data
-            for ch in (r.get("curation_history") or [])
-            if ch.get("timestamp")
-        ),
-        default="",
-    )
+    latest_curation = max((r["latest_curation"] for r in records_data), default="")
     digest_payload = json.dumps(
         [
             (
@@ -548,6 +545,8 @@ def render(out_dir: Path) -> None:
         mat_html = env.get_template("material.html").render(
             root="../",
             r=rendered_r,
+            build_provenance=None,
+            record_updated=r["latest_curation"],
             source_path=source_path,
         )
         (out_dir / "materials" / f"{r['slug']}.html").write_text(mat_html, encoding="utf-8")

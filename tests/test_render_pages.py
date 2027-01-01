@@ -114,6 +114,29 @@ def test_mechanism_heading_and_microbial_badges(tmp_path, monkeypatch):
         assert html.count(">Microbial</span>") == sum(flags)
 
 
+def test_record_footer_is_independent_of_other_records(tmp_path, monkeypatch):
+    def record(slug, *dates):
+        return (RECORDS_DIR / f"{slug}.yaml", {
+            "id": f"cmmmech:{slug}", "name": slug, "material_kind": "mineral",
+            "curation_history": [{"timestamp": f"{date}T12:00:00Z"} for date in dates],
+        })
+
+    records = [record("first", "2026-02-01", "2026-01-01"), record("second", "2026-03-01")]
+    monkeypatch.setattr(render_pages, "load_records", lambda: records)
+    render_pages.render(tmp_path)
+    first = tmp_path / "materials/first.html"
+    before = first.read_bytes()
+    records[1] = record("second", "2026-03-01", "2026-04-01")
+    render_pages.render(tmp_path)
+    assert first.read_bytes() == before
+    footer = first.read_text().split("<footer>")[1]
+    assert "2026-02-01" in footer and "corpus digest" not in footer
+    assert "2026-04-01" in (tmp_path / "materials/second.html").read_text().split("<footer>")[1]
+    for page in ("index.html", "browse.html", "kinds/mineral.html", "map.html", "graph.html"):
+        footer = (tmp_path / page).read_text().split("<footer>")[1]
+        assert "latest curation 2026-04-01" in footer and "corpus digest" in footer
+
+
 def test_every_schema_process_has_a_reachable_page(tmp_path, monkeypatch):
     schema = yaml.safe_load((ROOT / "src/cmmmech/schema/cmmmech.yaml").read_text())
     processes = schema["enums"]["ProcessType"]["permissible_values"]
