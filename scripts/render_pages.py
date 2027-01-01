@@ -19,6 +19,7 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -99,6 +100,15 @@ def curie_url(curie: str) -> str | None:
     prefix, local = curie.split(":", 1)
     base = PREFIX_URL.get(prefix)
     return f"{base}{local}" if base else None
+
+
+def taxonmech_url(organism: dict[str, Any]) -> str:
+    root = "https://culturebotai.github.io/TaxonMech/pages/"
+    oid = organism.get("id") or ""
+    prefix, _, local = oid.partition(":")
+    if prefix == "NCBITaxon" and local.isascii() and local.isdigit():
+        return f"{root}taxon.html?id={oid}"
+    return root + "browse.html?q=" + quote(organism.get("label") or oid, safe="")
 
 
 def load_records() -> list[tuple[Path, dict[str, Any]]]:
@@ -397,7 +407,6 @@ def render(out_dir: Path) -> None:
     (out_dir / "map.html").write_text(map_html, encoding="utf-8")
 
     # Build and render graph.html (material -> process -> organism mechanism network)
-    from urllib.parse import quote
     graph_nodes: list[dict[str, Any]] = []
     graph_edges: list[dict[str, Any]] = []
     seen_nodes: set[str] = set()
@@ -537,6 +546,7 @@ def render(out_dir: Path) -> None:
                     "id": oid,
                     "label": org.get("label", oid),
                     "url": curie_url(oid),
+                    "taxonmech_url": taxonmech_url(org),
                 })
             m_copy["organisms"] = enriched_orgs
             enriched_mechs.append(m_copy)

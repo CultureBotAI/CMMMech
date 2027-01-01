@@ -137,6 +137,29 @@ def test_record_footer_is_independent_of_other_records(tmp_path, monkeypatch):
         assert "latest curation 2026-04-01" in footer and "corpus digest" in footer
 
 
+def test_taxonmech_links_use_numeric_ids_or_encoded_labels(tmp_path, monkeypatch):
+    doc = {
+        "id": "cmmmech:fixture", "name": "Fixture", "material_kind": "mineral",
+        "mechanisms": [{
+            "id": "m", "name": "Example", "process": "other", "microbial": True,
+            "organisms": [
+                {"id": "NCBITaxon:562", "label": "Example"},
+                {"id": "TEST:2", "label": "A/B & C+"},
+                {"id": "NCBITaxon:3x", "label": "Third"},
+            ],
+        }],
+    }
+    monkeypatch.setattr(render_pages, "load_records", lambda: [(RECORDS_DIR / "fixture.yaml", doc)])
+    render_pages.render(tmp_path)
+    html = (tmp_path / "materials/fixture.html").read_text()
+    root = "https://culturebotai.github.io/TaxonMech/pages/"
+    assert f'href="{root}taxon.html?id=NCBITaxon:562"' in html
+    assert f'href="{root}browse.html?q=A%2FB%20%26%20C%2B"' in html
+    assert f'href="{root}browse.html?q=Third"' in html
+    assert "/TaxonMech/browse.html" not in html
+    assert 'href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=562"' in html
+
+
 def test_every_schema_process_has_a_reachable_page(tmp_path, monkeypatch):
     schema = yaml.safe_load((ROOT / "src/cmmmech/schema/cmmmech.yaml").read_text())
     processes = schema["enums"]["ProcessType"]["permissible_values"]

@@ -138,9 +138,9 @@
       <strong>Associated Organisms:</strong>
       {% for org in m.organisms %}
         {% if org.url %}
-        <a href="{{ org.url }}" target="_blank" rel="noopener"><em>{{ org.label }}</em> (<code>{{ org.id }}</code>)</a> <a href="https://culturebotai.github.io/TaxonMech/browse.html?q={{ org.label | urlencode }}" title="Search {{ org.label }} in TaxonMech" style="font-size:.78rem;">[TaxonMech]</a>{% if not loop.last %}, {% endif %}
+        <a href="{{ org.url }}" target="_blank" rel="noopener"><em>{{ org.label }}</em> (<code>{{ org.id }}</code>)</a> <a href="{{ org.taxonmech_url }}" title="{{ org.label }} in TaxonMech" style="font-size:.78rem;">[TaxonMech]</a>{% if not loop.last %}, {% endif %}
         {% else %}
-        <em>{{ org.label }}</em> (<code>{{ org.id }}</code>) <a href="https://culturebotai.github.io/TaxonMech/browse.html?q={{ org.label | urlencode }}" title="Search {{ org.label }} in TaxonMech" style="font-size:.78rem;">[TaxonMech]</a>{% if not loop.last %}, {% endif %}
+        <em>{{ org.label }}</em> (<code>{{ org.id }}</code>) <a href="{{ org.taxonmech_url }}" title="{{ org.label }} in TaxonMech" style="font-size:.78rem;">[TaxonMech]</a>{% if not loop.last %}, {% endif %}
         {% endif %}
       {% endfor %}
     </p>
