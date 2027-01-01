@@ -138,6 +138,36 @@ def test_record_footer_is_independent_of_other_records(tmp_path, monkeypatch):
         assert "latest curation 2026-04-01" in footer and "corpus digest" in footer
 
 
+@pytest.mark.parametrize("later, expected", [
+    ("2026-11-10T18:00:00Z", "2026-11-10"),
+    ("2026-11-10T23:30:00-02:00", "2026-11-11"),
+])
+def test_footer_compares_instants_before_displaying_utc_dates(tmp_path, monkeypatch, later, expected):
+    def record(slug, *timestamps):
+        return (RECORDS_DIR / f"{slug}.yaml", {
+            "id": f"cmmmech:{slug}", "name": slug, "material_kind": "mineral",
+            "mechanisms": [{"id": "m", "name": "Example", "process": "other"}],
+            "curation_history": [{"timestamp": value} for value in timestamps],
+        })
+
+    earlier = "2026-11-11T00:01:00+12:00"  # November 10 at 12:01 UTC
+    records = [record("forward", earlier, later), record("reverse", later, earlier),
+               record("older", earlier), record("undated")]
+    monkeypatch.setattr(render_pages, "load_records", lambda: records)
+    render_pages.render(tmp_path)
+
+    def footer(page):
+        return (tmp_path / page).read_text().split("<footer>")[1]
+
+    for slug in ("forward", "reverse"):
+        assert f"record updated {expected}" in footer(f"materials/{slug}.html")
+    assert "record updated 2026-11-10" in footer("materials/older.html")
+    assert "record updated" not in footer("materials/undated.html")
+    for page in ("index.html", "browse.html", "catalogue-tree.html", "map.html",
+                 "graph.html", "kinds/mineral.html", "processes/other.html"):
+        assert f"latest curation {expected}" in footer(page)
+
+
 def test_taxonmech_published_routes_match_the_verified_pin():
     pin = ROOT / "conf" / "taxonmech_published_ids.txt"
     rows = b"".join(line for line in pin.read_bytes().splitlines(keepends=True)

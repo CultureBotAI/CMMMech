@@ -18,6 +18,7 @@ import shutil
 import sys
 import tempfile
 from collections import defaultdict
+from datetime import UTC, datetime
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -162,6 +163,18 @@ def _collect_protein_example_tokens(pe: dict[str, Any], out: list[str]) -> None:
         out.extend(filter(None, [go.get("id"), go.get("label")]))
 
 
+def curation_instant(timestamp: str) -> datetime:
+    """Compare events in UTC without depending on the build machine's time zone."""
+    instant = datetime.fromisoformat(str(timestamp).upper())
+    if instant.tzinfo is None:
+        raise ValueError("Curation timestamps must include a time zone")
+    return instant.astimezone(UTC)
+
+
+def curation_date(instant: datetime | None) -> str:
+    return instant.date().isoformat() if instant is not None else ""
+
+
 def prepare_record_data(path: Path, doc: dict[str, Any]) -> dict[str, Any]:
     slug = path.stem
     name = doc.get("name", slug)
@@ -262,9 +275,9 @@ def prepare_record_data(path: Path, doc: dict[str, Any]) -> dict[str, Any]:
         "organisms": organisms,
         "sources": doc.get("sources") or [],
         "curation_history": history,
-        "latest_curation": max(
-            (str(event["timestamp"])[:10] for event in history if event.get("timestamp")),
-            default="",
+        "latest_curation_at": max(
+            (curation_instant(event["timestamp"]) for event in history if event.get("timestamp")),
+            default=None,
         ),
         "page": f"materials/{slug}.html",
         "search_text": search_text,
@@ -320,7 +333,10 @@ def render(out_dir: Path) -> None:
     materials_with_mechs = sum(1 for r in records_data if r["mechanisms"])
     critical_materials_count = sum(1 for r in records_data if r["is_critical"])
 
-    latest_curation = max((r["latest_curation"] for r in records_data), default="")
+    latest_curation = max(
+        (r["latest_curation_at"] for r in records_data if r["latest_curation_at"] is not None),
+        default=None,
+    )
     digest_payload = json.dumps(
         [
             (
@@ -337,7 +353,7 @@ def render(out_dir: Path) -> None:
     build_provenance = {
         "total_materials": total_materials,
         "total_mechanisms": total_mechanisms,
-        "latest_curation": latest_curation,
+        "latest_curation": curation_date(latest_curation),
         "corpus_digest": hashlib.sha256(digest_payload).hexdigest()[:12],
     }
     env.globals["build_provenance"] = build_provenance
@@ -581,7 +597,7 @@ def render(out_dir: Path) -> None:
             root="../",
             r=rendered_r,
             build_provenance=None,
-            record_updated=r["latest_curation"],
+            record_updated=curation_date(r["latest_curation_at"]),
             source_path=source_path,
         )
         (out_dir / "materials" / f"{r['slug']}.html").write_text(mat_html, encoding="utf-8")
