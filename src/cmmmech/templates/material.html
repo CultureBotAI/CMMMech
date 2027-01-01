@@ -107,7 +107,7 @@
 
 {% if r.mechanisms %}
 <div class="detail-section">
-  <h2>Microbial &amp; Biochemical Mechanisms ({{ r.mechanisms|length }})</h2>
+  <h2>Mechanisms ({{ r.mechanisms|length }})</h2>
   <svg viewBox="0 0 720 {{ 54 + (r.mechanisms|length) * 38 }}" role="img" aria-label="Mechanism flow for {{ r.name }}" style="width:100%;max-width:720px;height:auto;margin:.4rem 0 .8rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;display:block;">
     <rect x="14" y="{{ ((54 + (r.mechanisms|length) * 38) // 2) - 16 }}" width="160" height="32" rx="6" fill="var(--pastel-a)" stroke="var(--accent)" />
     <text x="94" y="{{ ((54 + (r.mechanisms|length) * 38) // 2) + 4 }}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">{{ r.name[:22] }}</text>

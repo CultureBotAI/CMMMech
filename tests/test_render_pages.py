@@ -94,6 +94,26 @@ def test_kind_and_process_pages_generated():
     assert (proc_dir / "biomineralization.html").exists()
 
 
+def test_mechanism_heading_and_microbial_badges(tmp_path, monkeypatch):
+    cases = {"abiotic": [False], "microbial": [True], "mixed": [False, True]}
+    records = [
+        (RECORDS_DIR / f"{slug}.yaml", {
+            "id": f"cmmmech:{slug}", "name": slug, "material_kind": "mineral",
+            "mechanisms": [
+                {"id": f"m{i}", "name": f"Example {i}", "process": "other", "microbial": flag}
+                for i, flag in enumerate(flags)
+            ],
+        })
+        for slug, flags in cases.items()
+    ]
+    monkeypatch.setattr(render_pages, "load_records", lambda: records)
+    render_pages.render(tmp_path)
+    for slug, flags in cases.items():
+        html = (tmp_path / "materials" / f"{slug}.html").read_text()
+        assert f"<h2>Mechanisms ({len(flags)})</h2>" in html
+        assert html.count(">Microbial</span>") == sum(flags)
+
+
 def test_every_schema_process_has_a_reachable_page(tmp_path, monkeypatch):
     schema = yaml.safe_load((ROOT / "src/cmmmech/schema/cmmmech.yaml").read_text())
     processes = schema["enums"]["ProcessType"]["permissible_values"]
