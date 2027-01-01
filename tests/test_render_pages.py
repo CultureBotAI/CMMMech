@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -137,13 +138,30 @@ def test_record_footer_is_independent_of_other_records(tmp_path, monkeypatch):
         assert "latest curation 2026-04-01" in footer and "corpus digest" in footer
 
 
-def test_taxonmech_links_use_numeric_ids_or_encoded_labels(tmp_path, monkeypatch):
+def test_taxonmech_published_routes_match_the_verified_pin():
+    pin = ROOT / "conf" / "taxonmech_published_ids.txt"
+    rows = b"".join(line for line in pin.read_bytes().splitlines(keepends=True)
+                    if not line.startswith(b"#"))
+    # Independently derived from the published index and detail files. See the pin header.
+    assert hashlib.sha256(rows).hexdigest() == (
+        "3baffe3f91e4bcdf83812d15c220550b06901ad191f03b7d4fef9224a976fbeb"
+    )
+    ids = rows.decode("ascii").splitlines()
+    assert ids == sorted(set(ids))
+    for tid in ids:
+        assert render_pages.taxonmech_url({"id": tid}) == (
+            f"https://culturebotai.github.io/TaxonMech/pages/taxon.html?id={tid}"
+        )
+
+
+def test_taxonmech_links_use_published_ids_or_labelled_searches(tmp_path, monkeypatch):
     doc = {
         "id": "cmmmech:fixture", "name": "Fixture", "material_kind": "mineral",
         "mechanisms": [{
             "id": "m", "name": "Example", "process": "other", "microbial": True,
             "organisms": [
                 {"id": "NCBITaxon:562", "label": "Example"},
+                {"id": "NCBITaxon:286", "label": "Missing / A&B + % Ω"},
                 {"id": "TEST:2", "label": "A/B & C+"},
                 {"id": "NCBITaxon:3x", "label": "Third"},
             ],
@@ -154,10 +172,41 @@ def test_taxonmech_links_use_numeric_ids_or_encoded_labels(tmp_path, monkeypatch
     html = (tmp_path / "materials/fixture.html").read_text()
     root = "https://culturebotai.github.io/TaxonMech/pages/"
     assert f'href="{root}taxon.html?id=NCBITaxon:562"' in html
+    assert html.count(f'href="{root}taxon.html?id=') == 1
+    assert f'href="{root}browse.html?q=Missing%20%2F%20A%26B%20%2B%20%25%20%CE%A9"' in html
+    assert html.count(">[Search TaxonMech]</a>") == 3
+    assert html.count(">[TaxonMech]</a>") == 1
+    assert 'title="Search TaxonMech for Missing / A&amp;B + % Ω"' in html
     assert f'href="{root}browse.html?q=A%2FB%20%26%20C%2B"' in html
     assert f'href="{root}browse.html?q=Third"' in html
     assert "/TaxonMech/browse.html" not in html
     assert 'href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=562"' in html
+    assert 'href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=286"' in html
+    assert "wwwtax.cgi?id=3x" not in html
+
+
+def test_taxonmech_viewer_limits_apply_even_to_listed_ids(monkeypatch):
+    root = "https://culturebotai.github.io/TaxonMech/pages/"
+    maximum = "NCBITaxon:9007199254740991"
+    oversized = ["NCBITaxon:9007199254740992", "NCBITaxon:" + "7" * 5000]
+    invalid = ["NCBITaxon:" + suffix for suffix in (
+        "0", "00562", "５６２", "562\n", "562&x=1", "562#fragment", "-1", "3x", "",
+    )]
+    # Membership alone cannot make a malformed ID safe for the viewer.
+    listed = frozenset([maximum, *oversized, *invalid])
+    monkeypatch.setattr(render_pages, "published_taxon_ids", lambda: listed)
+    for tid in [*invalid, *oversized]:
+        assert render_pages.taxonmech_url({"id": tid, "label": "A B"}) == root + "browse.html?q=A%20B"
+    for tid in invalid:
+        assert render_pages.curie_url(tid) is None
+    for tid in [maximum, *oversized]:
+        assert render_pages.curie_url(tid) == (
+            "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=" + tid.split(":")[1]
+        )
+    assert render_pages.taxonmech_url({"id": maximum}) == root + "taxon.html?id=" + maximum
+    assert render_pages.taxonmech_url({"id": "NCBITaxon:562", "label": "Test"}) == (
+        root + "browse.html?q=Test"
+    )
 
 
 def test_every_schema_process_has_a_reachable_page(tmp_path, monkeypatch):

@@ -13,10 +13,12 @@ import argparse
 import filecmp
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -38,6 +40,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES_DIR = REPO_ROOT / "src" / "cmmmech" / "templates"
 RECORDS_DIR = REPO_ROOT / "data" / "records"
 PAGES_DIR = REPO_ROOT / "pages"
+TAXONMECH_IDS = REPO_ROOT / "conf" / "taxonmech_published_ids.txt"
+TAXONMECH_ROOT = "https://culturebotai.github.io/TaxonMech/pages/"
+TAXONMECH_SEARCH = TAXONMECH_ROOT + "browse.html?q="
 
 KIND_LABELS = {
     "element": "Elements",
@@ -94,21 +99,39 @@ PREFIX_URL = {
 }
 
 
+@cache
+def published_taxon_ids() -> frozenset[str]:
+    return frozenset(
+        line for line in TAXONMECH_IDS.read_text(encoding="ascii").splitlines()
+        if line and not line.startswith("#")
+    )
+
+
+def ncbi_taxon(value: object, *, viewer: bool = False) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"NCBITaxon:[1-9][0-9]*", value):
+        return False
+    if not viewer:
+        return True
+    # Only the TaxonMech viewer converts the digits to a JavaScript Number.
+    digits = value.removeprefix("NCBITaxon:")
+    return len(digits) <= 16 and int(digits) <= 2**53 - 1
+
+
 def curie_url(curie: str) -> str | None:
     if not isinstance(curie, str) or ":" not in curie:
         return None
     prefix, local = curie.split(":", 1)
+    if prefix == "NCBITaxon" and not ncbi_taxon(curie):
+        return None
     base = PREFIX_URL.get(prefix)
     return f"{base}{local}" if base else None
 
 
 def taxonmech_url(organism: dict[str, Any]) -> str:
-    root = "https://culturebotai.github.io/TaxonMech/pages/"
     oid = organism.get("id") or ""
-    prefix, _, local = oid.partition(":")
-    if prefix == "NCBITaxon" and local.isascii() and local.isdigit():
-        return f"{root}taxon.html?id={oid}"
-    return root + "browse.html?q=" + quote(organism.get("label") or oid, safe="")
+    if ncbi_taxon(oid, viewer=True) and oid in published_taxon_ids():
+        return f"{TAXONMECH_ROOT}taxon.html?id={oid}"
+    return TAXONMECH_SEARCH + quote(str(organism.get("label") or oid), safe="")
 
 
 def load_records() -> list[tuple[Path, dict[str, Any]]]:
@@ -542,11 +565,13 @@ def render(out_dir: Path) -> None:
             enriched_orgs = []
             for org in m.get("organisms") or []:
                 oid = org.get("id", "")
+                taxon_url = taxonmech_url(org)
                 enriched_orgs.append({
                     "id": oid,
                     "label": org.get("label", oid),
                     "url": curie_url(oid),
-                    "taxonmech_url": taxonmech_url(org),
+                    "taxonmech_url": taxon_url,
+                    "taxonmech_search": taxon_url.startswith(TAXONMECH_SEARCH),
                 })
             m_copy["organisms"] = enriched_orgs
             enriched_mechs.append(m_copy)

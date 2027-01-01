@@ -137,11 +137,10 @@
     <p style="margin: .4rem 0 .2rem; font-size: .92rem;">
       <strong>Associated Organisms:</strong>
       {% for org in m.organisms %}
-        {% if org.url %}
-        <a href="{{ org.url }}" target="_blank" rel="noopener"><em>{{ org.label }}</em> (<code>{{ org.id }}</code>)</a> <a href="{{ org.taxonmech_url }}" title="{{ org.label }} in TaxonMech" style="font-size:.78rem;">[TaxonMech]</a>{% if not loop.last %}, {% endif %}
-        {% else %}
-        <em>{{ org.label }}</em> (<code>{{ org.id }}</code>) <a href="{{ org.taxonmech_url }}" title="{{ org.label }} in TaxonMech" style="font-size:.78rem;">[TaxonMech]</a>{% if not loop.last %}, {% endif %}
-        {% endif %}
+        {% set name %}<em>{{ org.label }}</em> (<code>{{ org.id }}</code>){% endset %}
+        {% set title = 'Search TaxonMech for ' ~ org.label if org.taxonmech_search else org.label ~ ' in TaxonMech' %}
+        {% set source %}{% if org.url %}<a href="{{ org.url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}{% endset %}
+        {{ source }} <a href="{{ org.taxonmech_url }}" title="{{ title }}" style="font-size:.78rem;">[{{ 'Search TaxonMech' if org.taxonmech_search else 'TaxonMech' }}]</a>{% if not loop.last %}, {% endif %}
       {% endfor %}
     </p>
     {% endif %}
