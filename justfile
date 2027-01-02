@@ -21,6 +21,12 @@ render *args:
 render-check:
     uv run python scripts/render_pages.py --check
 
+# Build a complete local Pages preview, including both download targets.
+stage-site: (render "--out" "build/site/pages")
+    cp index.html build/site/pages/404.html build/site/
+    touch build/site/.nojekyll
+    uv run --locked python scripts/export_records.py --out build/site/pages/downloads
+
 embed-dry:
     uv run python scripts/embed_records.py --dry-run
 

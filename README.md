@@ -806,6 +806,12 @@ built at deployment from the published records. `cmmmech-records.jsonl.gz`
 contains one complete record per line. `manifest.json` gives the record
 count, checksums and deployed revision.
 
+Run `just render` to refresh the tracked pages and `just render-check` to
+check them for drift. Before following download links locally or running
+a site link check, run `just stage-site` and use `build/site/` as the
+`/CMMMech/` site root. This ignored preview includes the two downloads
+that are absent from the checkout. Its manifest leaves the revision unset.
+
 ## Sources
 
 Use the local [source-discovery skill](.claude/skills/cmmmech-discover-sources/SKILL.md)
