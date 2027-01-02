@@ -815,6 +815,25 @@ Curate microbial mechanisms from the underlying research, preserving organism,
 substrate, conditions, and the distinction between laboratory results and field
 or industrial deployment.
 
+## Pages upload budget
+
+The staged site contained 743 files and 27,789,898 uncompressed bytes at
+`f5b6d30c0e61`. Adding 25% and rounding up to the next ten files and million
+bytes gives limits of 930 files and 35,000,000 bytes. The Pages workflow
+checks the upload directory immediately before upload, including hidden
+files and any assets generated during staging.
+
+To reproduce the check from a clean checkout, run
+
+```bash
+mkdir -p build
+site=$(mktemp -d build/site.XXXXXX)
+cp index.html "$site/"
+cp -r pages "$site/"
+touch "$site/.nojekyll"
+python3 scripts/check_pages_budget.py "$site"
+```
+
 ## Integration Status
 
 CLAW [fleet admission](https://github.com/CultureBotAI/culturebotai-claw/pull/581)
