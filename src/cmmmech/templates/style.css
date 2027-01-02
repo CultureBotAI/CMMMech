@@ -81,6 +81,12 @@ h2 {
 }
 h3 { font-size: 1.1rem; margin: 1.2em 0 .3em; }
 
+/* A formula or source key can be longer than a whole line. */
+p.lede, .schema-enum p, .evidence-item, li[id^="source-"] {
+  overflow-wrap: break-word;
+}
+.evidence-item > div:first-child { flex-wrap: wrap; }
+
 p.lede {
   font-size: 1.15rem;
   line-height: 1.5;
@@ -319,6 +325,7 @@ tbody tr:hover {
 
 /* Long graph identifiers outside tables can scroll within their line. */
 code {
+  overflow-wrap: normal;
   display: inline-block;
   vertical-align: middle;
   max-width: 100%;

@@ -631,6 +631,15 @@ def test_narrow_layout_column_cannot_outgrow_the_viewport():
     assert re.search(r"\.browse-layout \{\s*grid-template-columns: minmax\(0, 1fr\);", narrow)
 
 
+def test_overlong_formulas_and_source_ids_stay_inside_their_sections():
+    """Khomyakovite has a 214-character formula. Anorthite has a long source link."""
+    css = (TEMPLATES / "style.css").read_text(encoding="utf-8")
+    for selector in ("p.lede", ".evidence-item", ".schema-enum p", 'li[id^="source-"]'):
+        assert re.search(re.escape(selector) + r"[^{}]*\{[^{}]*overflow-wrap: break-word", css)
+    assert "flex-wrap: wrap" in section(css, r"\.evidence-item > div:first-child \{.*?\}")
+    assert "overflow-wrap: normal" in section(css, r"\ncode \{.*?\}")
+
+
 def test_tables_and_cards_keep_whole_words():
     """Let the frame scroll and the count move below its title before splitting words."""
     css = (TEMPLATES / "style.css").read_text(encoding="utf-8")
