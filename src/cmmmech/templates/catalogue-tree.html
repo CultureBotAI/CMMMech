@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Material tree · CMMMech{% endblock %}
+{% block browse_styles %}
+<!-- Shared Mech viewer from CultureBotAI/ProteinTraitsMech at 9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5.
+{% include "mech_tree/LICENSE-CODE" %}
+-->
+<style>{% include "mech_tree/mech-tree.css" %}</style>
+{% endblock %}
+{% block content %}
+<h1>Material tree</h1>
+<p>Browse materials by their recorded material kind.</p>
+<p><a href="browse.html">Browse the full catalogue</a></p>
+<div id="catalogue-tree"></div>
+<noscript><p>The interactive tree requires JavaScript. <a href="browse.html">Use the catalogue</a>.</p></noscript>
+<script>{% include "mech_tree/mech-tree.js" %}</script>
+<script>{% include "mech_tree/portable-adapter.js" %}</script>
+<script>
+(() => {
+  let catalogue;
+  async function groups() {
+    const response = await fetch("index.json");
+    if (!response.ok) throw new Error("Could not read the catalogue");
+    const rows = await response.json();
+    catalogue = createPortableTree({title: "Material tree", records: rows.map(row => ({
+        id: row.id, label: row.name, group: "Materials",
+        categories: [row.material_kind.replaceAll("_", " ")], url: row.page,
+    }))});
+    return catalogue.groups();
+  }
+  MechTree.mount(document.getElementById("catalogue-tree"), {
+    title: "Material tree overview",
+    groups, groupsPartitionRecords: true,
+    records: (...args) => catalogue.records(...args), record: id => catalogue.record(id),
+    relationshipsNote: "This tree shows catalogue classifications. Open the full record for its annotations and links.",
+  });
+})();
+</script>
+{% endblock %}

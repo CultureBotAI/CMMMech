@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -19,6 +21,11 @@ PAGES_DIR = render_pages.PAGES_DIR
 RECORDS_DIR = render_pages.RECORDS_DIR
 REPO_ROOT = render_pages.REPO_ROOT
 render_main = render_pages.main
+
+
+def test_record_content_matches_each_source_and_rendered_detail():
+    subprocess.run([sys.executable, "scripts/adhoc/check_material_content.py", "--check-site"],
+                   cwd=ROOT, check=True)
 
 
 def test_site_pages_exist_and_match_corpus():
@@ -87,6 +94,48 @@ def test_kind_and_process_pages_generated():
     assert (proc_dir / "biomineralization.html").exists()
 
 
+def test_every_schema_process_has_a_reachable_page(tmp_path, monkeypatch):
+    schema = yaml.safe_load((ROOT / "src/cmmmech/schema/cmmmech.yaml").read_text())
+    processes = schema["enums"]["ProcessType"]["permissible_values"]
+    record = {
+        "id": "cmmmech:synthetic-processes",
+        "name": "Synthetic process coverage",
+        "material_kind": "secondary_resource",
+        "description": "Synthetic renderer fixture, not scientific evidence.",
+        "sources": [{
+            "id": "fixture", "title": "Synthetic source",
+            "url": "https://example.invalid", "accessed_on": "2026-01-01",
+        }],
+        "mechanisms": [{
+            "id": process, "name": f"Synthetic {process}", "process": process,
+            "microbial": False, "description": "Synthetic mechanism.",
+            "context": "Renderer contract only.",
+            "evidence": [{"source_ref": "fixture", "supports": "support",
+                          "explanation": "Synthetic fixture."}],
+        } for process in processes],
+    }
+    monkeypatch.setattr(render_pages, "load_records", lambda: [
+        (ROOT / "data/records/synthetic-processes.yaml", record),
+    ])
+    output = tmp_path / "site"
+    render_pages.render(output)
+    index = (output / "index.html").read_text()
+    graph = (output / "graph.html").read_text()
+    graph_data = json.loads(graph.split(
+        '<script id="mech-graph-data" type="application/json">', 1,
+    )[1].split("</script>", 1)[0])
+    nodes = {node["id"]: node for node in graph_data["nodes"]}
+    for process in processes:
+        relative = f"processes/{process}.html"
+        assert (output / relative).is_file(), f"Missing process page: {relative}"
+        assert f'href="{relative}"' in index
+        assert nodes[f"proc:{process}"]["href"] == relative
+        assert record["name"] in (output / relative).read_text()
+    for edge in graph_data["edges"]:
+        assert edge["source"] in nodes
+        assert edge["target"] in nodes
+
+
 def test_protein_examples_and_causal_graphs_rendered():
     assert (
         render_pages.curie_url("NCBIfam:TIGR01234")
@@ -102,6 +151,9 @@ def test_protein_examples_and_causal_graphs_rendered():
     assert "https://www.uniprot.org/uniprotkb/Q747K6" in akaganeite_html
     assert "SWISS_PROT" in akaganeite_html
     assert "Causal Graphs &amp; Molecular Pathways" in akaganeite_html
+    assert 'class="causal-diagram"' in akaganeite_html
+    assert 'href="#record-graph-1-edge-1"' in akaganeite_html
+    assert 'id="record-graph-1-edge-1"' in akaganeite_html
     assert "causal-node-pca_imch_cbcl_akaganeite_pathway-imch_cytochrome" in akaganeite_html
 
     manganese_html = (PAGES_DIR / "materials" / "manganese.html").read_text(encoding="utf-8")
@@ -166,6 +218,7 @@ def test_ima_symbol_and_polymorph_or_grade_rendered(tmp_path):
         lstrip_blocks=True,
     )
     env.filters["curie_url"] = render_pages.curie_url
+    env.filters["diagram_layout"] = render_pages.diagram_layout
     env.globals["build_provenance"] = {
         "total_materials": 1,
         "total_mechanisms": 0,

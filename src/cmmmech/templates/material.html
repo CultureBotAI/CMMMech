@@ -275,6 +275,8 @@
       </div>
     </div>
     <p style="margin: .5rem 0; font-size: .94rem;">{{ cg.description }}</p>
+    {% set prefix = 'record-graph-' ~ loop.index %}
+    {% include "causal_diagram.html" %}
 
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Nodes ({{ cg.nodes|length }}):</strong>
     <table style="margin: .4rem 0 .8rem; font-size: .88rem;">
@@ -338,7 +340,7 @@
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Edges ({{ cg.edges|length }}):</strong>
     <ul style="margin: .4rem 0 0; padding-left: 1.2rem; font-size: .88rem;">
       {% for edge in cg.edges %}
-      <li style="margin-bottom: .35rem;">
+      <li id="{{ prefix }}-edge-{{ loop.index }}" style="margin-bottom: .35rem;">
         <code>{{ edge.source }}</code> &rarr; <strong>{{ edge.relationship or edge.predicate }}</strong> (<code>{{ edge.predicate }}</code>) &rarr; <code>{{ edge.target }}</code>
         {% if edge.description %}: {{ edge.description }}{% endif %}
         {% for ev in edge.evidence or [] %}

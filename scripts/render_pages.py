@@ -23,6 +23,16 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from cmmmech.claw_facets.facets import STATES, Facets, verify
+from cmmmech.site_diagram import diagram_layout
+
+CONTENT_PROFILE = {"version": 1, "features": [
+    {"key": "criticality", "short": "List", "label": "Criticality designations"},
+    {"key": "symbol", "short": "IMA", "label": "IMA mineral symbol"},
+    {"key": "diagram", "short": "Fig", "label": "Causal diagram"},
+]}
+FACET_ASSETS = Path(__file__).resolve().parents[1] / "src/cmmmech/claw_facets"
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES_DIR = REPO_ROOT / "src" / "cmmmech" / "templates"
 RECORDS_DIR = REPO_ROOT / "data" / "records"
@@ -53,6 +63,7 @@ PROCESS_LABELS = {
     "biosorption": "Biosorption",
     "separation": "Separation",
     "recovery": "Recovery",
+    "recycling": "Recycling",
     "other": "Other Transformations",
 }
 
@@ -63,6 +74,7 @@ PROCESS_BLURBS = {
     "biosorption": "Passive binding and retention of metal ions by microbial cell walls and biomass.",
     "separation": "Selective partitioning by biological or abiotic processes. See each record for microbial involvement, experimental conditions and recovery limits.",
     "recovery": "Integrated microbial processing schemes yielding concentrated or isolated materials.",
+    "recycling": "Reuse and reprocessing of materials. See each record for microbial involvement, experimental conditions and recovery limits.",
     "other": "Complex community transformations, multi-stage processes, or unclassified interactions.",
 }
 
@@ -231,9 +243,19 @@ def render(out_dir: Path) -> None:
         lstrip_blocks=True,
     )
     env.filters["curie_url"] = curie_url
+    env.filters["diagram_layout"] = diagram_layout
+    env.globals.update(facets=Facets(CONTENT_PROFILE), content_profile=CONTENT_PROFILE,
+                       state_labels={name: label for name, _, label in STATES.values()})
 
     raw_records = load_records()
     records_data = [prepare_record_data(p, d) for p, d in raw_records]
+    for record in records_data:
+        # These are the same conditions that display the three sections on material.html.
+        indicators = {"criticality": record["criticality"], "symbol": record["ima_symbol"],
+                      "diagram": record["causal_graphs"]}
+        record["content_vector"] = "".join(
+            "+" if indicators[f["key"]] else "-" for f in CONTENT_PROFILE["features"]
+        )
 
     # Group by kind and process
     by_kind = defaultdict(list)
@@ -248,9 +270,10 @@ def render(out_dir: Path) -> None:
         for k in ["element", "mineral", "secondary_resource", "commodity", "primary_resource", "mineral_group"]
         if k in by_kind
     ]
+    process_order = [*PROCESS_LABELS, *sorted(by_process.keys() - PROCESS_LABELS.keys())]
     process_counts = [
         (p, len(by_process[p]))
-        for p in ["bioleaching", "biomineralization", "redox_transformation", "biosorption", "separation", "recovery", "other"]
+        for p in process_order
         if p in by_process
     ]
 
@@ -330,7 +353,9 @@ def render(out_dir: Path) -> None:
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copy(TEMPLATES_DIR / "style.css", out_dir / "style.css")
     shutil.copy(TEMPLATES_DIR / "theme-toggle.js", out_dir / "theme-toggle.js")
-    shutil.copy(TEMPLATES_DIR / "record-browser.js", out_dir / "record-browser.js")
+    (out_dir / "record-browser.js").write_text(env.get_template("record-browser.js").render() + "\n", encoding="utf-8")
+    for asset in ("record-facets.js", "record-facets.css"):
+        shutil.copyfile(FACET_ASSETS / asset, out_dir / asset)
 
     # Render index.html
     index_html = env.get_template("index.html").render(
@@ -345,6 +370,9 @@ def render(out_dir: Path) -> None:
     )
     (out_dir / "index.html").write_text(index_html, encoding="utf-8")
 
+    (out_dir / "catalogue-tree.html").write_text(
+        env.get_template("catalogue-tree.html").render(root=""), encoding="utf-8"
+    )
     # Render browse.html
     browse_html = env.get_template("browse.html").render(
         root="",
@@ -445,6 +473,7 @@ def render(out_dir: Path) -> None:
     # Write index.json
     index_json_data = [
         {
+            "id": r["raw_doc"]["id"],
             "slug": r["slug"],
             "name": r["name"],
             "material_kind": r["material_kind"],
@@ -618,6 +647,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Render to a temp dir and diff against --out.",
     )
     args = parser.parse_args(argv)
+    verify(FACET_ASSETS)
 
     if args.check:
         with tempfile.TemporaryDirectory() as tmp:

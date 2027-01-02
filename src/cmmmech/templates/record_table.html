@@ -42,6 +42,11 @@
           <option value="crit-desc">Criticality (critical first)</option>
         </select>
       </div>
+      <details class="content-filters">
+        <summary>Record content</summary>
+        {{ facets.controls(facets.counts(records | map(attribute='content_vector'))) | safe }}
+      </details>
+      <p id="content-unavailable" role="status" hidden></p>
       <button type="reset">Clear filters</button>
       <p id="record-count" role="status" aria-live="polite" style="margin: .2rem 0 0; font-size: .85rem; color: var(--muted);">{{ records|length }} materials</p>
       <p style="margin: .2rem 0 0; font-size: .82rem;"><a href="{{ root }}index.json" download>Download index.json</a></p>
@@ -49,6 +54,7 @@
   </aside>
 
   <div class="browse-main">
+    {{ facets.legend() | safe }}
     <p id="record-empty" hidden>No materials match your query or filters. Clear filters to show all.</p>
 
     <div class="record-table-scroll" role="region" aria-label="Materials table" tabindex="0">
@@ -67,6 +73,7 @@
       <tbody>
         {% for r in records %}
         <tr data-name="{{ r.name | lower }}"
+            data-content-vector="{{ r.content_vector }}"
             data-kind="{{ r.material_kind }}"
             data-mechanisms="{{ r.mechanism_processes | join(' ') }}"
             data-mech-count="{{ r.mechanisms | length }}"
@@ -75,6 +82,7 @@
             data-search="{{ r.search_text }}">
           <td>
             <a href="{{ root }}{{ r.page }}"><strong>{{ r.name }}</strong></a>
+            <div>{{ facets.strip(r.content_vector) | safe }}</div>
             {% if r.description %}
             <p class="record-desc">{{ r.description }}</p>
             {% endif %}
@@ -132,4 +140,5 @@
     </div>
   </div>
 </div>
+<script src="{{ root }}record-facets.js" defer></script>
 <script src="{{ root }}record-browser.js" defer></script>
