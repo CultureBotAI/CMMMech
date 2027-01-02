@@ -30,7 +30,7 @@
 
 <div class="review-status">
   {% if reviews %}
-  {% set latest = reviews[0] %}
+  {% set latest = reviews | rejectattr('indirect') | first %}
   <p><strong>Latest structured review:</strong> <span class="badge">{{ latest.verdict | replace('_', ' ') }}</span>{% if latest.completion != 'completed' %} ({{ latest.completion }}){% endif %}, <time datetime="{{ latest.finished_at }}">{{ latest.finished_at[:10] }}</time>, {{ latest.kind }} review by {{ 'an' if latest.reviewer_kind[:1] in 'aeiou' else 'a' }} {{ latest.reviewer_kind }} reviewer{% if latest.reviewer_model %} ({{ latest.reviewer_model }}){% endif %}{% if not latest.scientific_review %}; not a scientific review{% endif %} · <a href="#structured-reviews">all {{ reviews|length }} saved review{{ 's' if reviews|length != 1 }}</a></p>
   {% else %}
   <p><strong>Structured review:</strong> none is saved for this record.</p>
@@ -433,7 +433,7 @@
 {% if reviews %}
 <div class="detail-section" id="structured-reviews">
   <h2>Structured Reviews ({{ reviews|length }})</h2>
-  <p class="section-note">Saved review observations that include this record, newest first. Each links its review bundle on GitHub; <code>review.yaml</code> beside it is authoritative.</p>
+  <p class="section-note">{% if reviews | selectattr('indirect') | list %}Reviews of this record and its review bundles, newest first. The status above uses the latest review of the record itself.{% else %}Saved review observations that include this record, newest first.{% endif %} Each links its review bundle on GitHub; <code>review.yaml</code> beside it is authoritative.</p>
   <div class="record-table-scroll detail-table-scroll" role="region" aria-label="Structured reviews of {{ r.name }}" tabindex="0">
   <table style="font-size: .88rem;">
     <thead>
@@ -450,7 +450,7 @@
       <tr>
         <td><time datetime="{{ rv.finished_at }}">{{ rv.finished_at[:10] }}</time></td>
         <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/{{ rv.markdown }}">{{ rv.title }}</a></td>
-        <td>{{ rv.kind }}</td>
+        <td>{{ rv.kind }}{% if rv.indirect %} (review of a review bundle){% endif %}</td>
         <td><span class="badge">{{ rv.verdict | replace('_', ' ') }}</span>{% if rv.completion != 'completed' %}<br>{{ rv.completion }}{% endif %}{% if not rv.scientific_review %}<br>not a scientific review{% endif %}</td>
         <td>{{ rv.reviewer_kind }}{% if rv.reviewer_model %} ({{ rv.reviewer_model }}){% endif %}</td>
       </tr>

@@ -351,6 +351,16 @@ def load_structured_reviews(reviews_dir: Path = REVIEWS_DIR) -> tuple[dict[str, 
         reviews.append(summary)
         for target in doc.get("targets") or []:
             by_path[target["path"]][summary["review_id"]] = summary
+    # Follow one hop from each record to reviews of its direct review bundles.
+    # Keep a direct target's own status even if another route reaches it too.
+    for target, found in by_path.items():
+        if target.startswith("data/records/"):
+            for direct in list(found.values()):
+                markdown = direct["markdown"]
+                for bundle_file in (markdown, markdown.removesuffix(".md") + ".yaml"):
+                    for key, related in by_path.get(bundle_file, {}).items():
+                        found.setdefault(key, dict(related, indirect=True))
+
     index = {
         target: sorted(found.values(), reverse=True, key=lambda review: (
             review["finished_at"], review["kind"] == "record", review["review_id"]))

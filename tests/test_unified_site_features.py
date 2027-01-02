@@ -448,6 +448,32 @@ def test_structured_reviews_index_every_record_newest_first(tmp_path):
     assert len(everything) == 3
 
 
+def test_review_of_a_bundle_is_listed_one_hop_without_replacing_record_status(tmp_path):
+    path = "data/records/x.yaml"
+    for name, date, targets in [
+        ("direct", "2026-10-01", [path]),
+        ("correction", "2026-10-02", ["reviews/structured/direct/review.yaml",
+                                      "reviews/structured/direct/review.md"]),
+        ("second", "2026-10-03", ["reviews/structured/correction/review.yaml"]),
+    ]:
+        folder = tmp_path / name
+        folder.mkdir()
+        doc = review(name, date, kind="record" if name == "direct" else "batch",
+                     targets=[{"path": target} for target in targets])
+        (folder / "review.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+
+    index, all_reviews = render_pages.load_structured_reviews(tmp_path)
+    assert len(all_reviews) == 3
+    assert [r["review_id"] for r in index[path]] == ["correction", "direct"]
+    html = render_material(record(slug="x"), reviews=index[path])
+    status = Page(section(html, r'<div class="review-status">.*?</p>'))
+    assert "2026-10-01" in status.plain_text()
+    table = Page(section(html, r'id="structured-reviews">.*?</table>'))
+    assert "review of a review" in table.plain_text()
+    assert table.hrefs() == [f"{GH}/reviews/structured/{name}/review.md"
+                             for name in ("correction", "direct")]
+
+
 def test_every_record_has_its_saved_reviews_on_its_page():
     index, _ = render_pages.load_structured_reviews()
     records = sorted((ROOT / "data" / "records").glob("*.yaml"))
@@ -461,8 +487,9 @@ def test_every_record_has_its_saved_reviews_on_its_page():
         table = Page(section(html, r'<div class="detail-section" id="structured-reviews">.*?</table>'))
         assert [href for href in table.hrefs()] == [f"{GH}/{r['markdown']}" for r in reviews]
         status = Page(section(html, r'<div class="review-status">.*?</p>'))
-        assert reviews[0]["finished_at"][:10] in status.plain_text()
-        assert reviews[0]["verdict"].replace("_", " ") in status.plain_text()
+        latest = next(r for r in reviews if not r.get("indirect"))
+        assert latest["finished_at"][:10] in status.plain_text()
+        assert latest["verdict"].replace("_", " ") in status.plain_text()
 
 
 def test_record_page_shows_the_latest_review_and_lists_all_of_them():
