@@ -771,6 +771,9 @@ artifact check, which reads the pinned public CLAW revision:
 bash scripts/check_vendored_sync.sh
 ```
 
+The search test runs the browser filter with Node.js. Make sure `node` is on
+your PATH for `just check`. It uses only built-in modules.
+
 Each record belongs in `data/records/<slug>.yaml`. See
 [the record guide](docs/records.md) and the packaged
 [LinkML schema](src/cmmmech/schema/cmmmech.yaml). Validation rejects unknown

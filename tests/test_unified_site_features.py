@@ -21,6 +21,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import time
 from html.parser import HTMLParser
 from pathlib import Path
@@ -401,19 +402,13 @@ def test_own_identifier_is_searchable_and_shown():
 
 
 def test_an_exact_own_id_query_selects_that_record_alone():
-    """cmmmech:cobalt begins cmmmech:cobaltite, so a substring match answered it with three rows.
-
-    The listing filter is client-side; the browser pass exercises it. This pins
-    the data it reads and the rule it applies.
-    """
+    """A full id matches only its record, even when another slug extends it."""
     browse = (PAGES / "browse.html").read_text(encoding="utf-8")
     ids = re.findall(r'<tr data-name="[^"]*"\s+data-id="([^"]+)"', browse)
     assert sorted(ids) == sorted(f"cmmmech:{p.stem}" for p in (ROOT / "data" / "records").glob("*.yaml"))
     assert [i for i in ids if i != "cmmmech:cobalt" and i.startswith("cmmmech:cobalt")]
-    js = (TEMPLATES / "record-browser.js").read_text(encoding="utf-8")
-    assert "id: (row.dataset.id || '').toLowerCase()," in js
-    assert "var exactId = term && rows.some(function (r) { return r.id === term; }) ? term : '';" in js
-    assert "var matchText = exactId ? r.id === exactId : (!term || r.text.indexOf(term) !== -1);" in js
+    subprocess.run(["node", ROOT / "tests/record_browser.cjs", PAGES / "record-browser.js"],
+                   check=True)
 
 
 # ---------------------------------------------- review_status, curation_notice --
