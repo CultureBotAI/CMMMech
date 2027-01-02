@@ -17,6 +17,7 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from functools import cache
@@ -58,6 +59,8 @@ TAXONMECH_SEARCH = "https://culturebotai.github.io/TaxonMech/pages/browse.html?q
 # libyaml when PyYAML has it: the same documents as SafeLoader, about ten times
 # faster on the 844 review bundles. The rendered bytes do not depend on which.
 YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+TREE_PAGE_SIZE = 50
 
 KIND_LABELS = {
     "element": "Elements",
@@ -712,6 +715,27 @@ def feedback_routes(record: dict[str, Any], source_path: str) -> dict[str, str]:
     }
 
 
+def write_tree_pages(out_dir: Path, kind: str, records: list[dict[str, Any]]) -> None:
+    """Split a kind in display order without changing the main catalogue."""
+    def sort_key(record):
+        # Sort accented names alongside their base letters, as in the browser.
+        name = unicodedata.normalize("NFD", record["name"].casefold())
+        return "".join(c for c in name if not unicodedata.combining(c)), record["id"]
+
+    folder = out_dir / "tree"
+    folder.mkdir(exist_ok=True)
+    rows = sorted(records, key=sort_key)
+    for start in range(0, len(rows), TREE_PAGE_SIZE):
+        items = [
+            {"id": row["id"], "label": row["name"], "url": row["page"]}
+            for row in rows[start:start + TREE_PAGE_SIZE]
+        ]
+        path = folder / f"{kind}-{start // TREE_PAGE_SIZE + 1}.json"
+        path.write_text(
+            json.dumps(items, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+        )
+
+
 def render(out_dir: Path) -> None:
     raw_records = load_records()
     records_data = [prepare_record_data(p, d) for p, d in raw_records]
@@ -844,9 +868,10 @@ def render(out_dir: Path) -> None:
     )
     (out_dir / "index.html").write_text(index_html, encoding="utf-8")
 
-    (out_dir / "catalogue-tree.html").write_text(
-        env.get_template("catalogue-tree.html").render(root=""), encoding="utf-8"
+    tree_html = env.get_template("catalogue-tree.html").render(
+        root="", kinds=sorted(kinds_counts), page_size=TREE_PAGE_SIZE
     )
+    (out_dir / "catalogue-tree.html").write_text(tree_html, encoding="utf-8")
 
     # Readable schema documentation, generated from the LinkML schema.
     schema_html = env.get_template("schema.html").render(root="", schema=schema)
@@ -979,6 +1004,7 @@ def render(out_dir: Path) -> None:
     for k_meta in kinds_meta:
         k = k_meta["id"]
         k_records = by_kind[k]
+        write_tree_pages(out_dir, k, k_records)
         k_html = env.get_template("kind.html").render(
             root="../",
             kind=k_meta,

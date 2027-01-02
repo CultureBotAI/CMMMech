@@ -975,3 +975,23 @@ def test_landing_links_the_deploy_time_export_that_the_workflow_builds():
     assert workflow()["permissions"] == {"contents": "read", "pages": "write", "id-token": "write"}
     # Never committed, so nothing stale can be published from the tree.
     assert not (PAGES / "downloads").exists()
+
+
+def test_material_tree_has_static_kind_links_and_complete_record_pages():
+    rows = json.loads((PAGES / "index.json").read_text(encoding="utf-8"))
+    tree = Page((PAGES / "catalogue-tree.html").read_text(encoding="utf-8"))
+    expected_files = set()
+    for kind in {row["material_kind"] for row in rows}:
+        members = [r for r in rows if r["material_kind"] == kind]
+        href = f"kinds/{kind}.html"
+        assert tree.anchor(href)[1] == f"{kind.replace('_', ' ')} ({len(members)})"
+        assert (PAGES / href).is_file()
+        actual = []
+        for offset in range(0, len(members), 50):
+            path = PAGES / "tree" / f"{kind}-{offset // 50 + 1}.json"
+            expected_files.add(path)
+            items = json.loads(path.read_text(encoding="utf-8"))
+            assert len(items) == min(50, len(members) - offset)
+            actual.extend((item["id"], item["label"], item["url"]) for item in items)
+        assert sorted(actual) == sorted((r["id"], r["name"], r["page"]) for r in members)
+    assert set((PAGES / "tree").glob("*.json")) == expected_files
