@@ -30,7 +30,6 @@ body {
   font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink);
   background: var(--pastel-b);
-  overflow-wrap: anywhere;
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -52,8 +51,6 @@ header .brand {
   color: var(--ink);
   letter-spacing: -.01em;
 }
-/* Links wrap as whole words: body's overflow-wrap:anywhere otherwise split each
-   label letter by letter once the row was narrower than the viewport. */
 header nav {
   display: flex;
   flex-wrap: wrap;
@@ -182,6 +179,7 @@ p.lede {
   font-size: 1.1rem;
   font-weight: 600;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
 }
@@ -319,7 +317,12 @@ tbody tr:hover {
   overflow: hidden;
 }
 
+/* Long graph identifiers outside tables can scroll within their line. */
 code {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow-x: auto;
   font-size: .88em;
   background: var(--code);
   padding: 0 .25em;
@@ -813,15 +816,11 @@ main {
 .skip-link:focus { top: .5rem; }
 main:focus { outline: none; }
 
-/* Detail tables on record and schema pages scroll inside a named region. Their
-   cells keep whole words (break-word, unlike body's anywhere, does not shrink a
-   column below its longest word), so a narrow screen scrolls the table rather
-   than splitting words letter by letter. */
+/* Detail tables on record and schema pages scroll inside a named region. */
 .record-table-scroll.detail-table-scroll { margin: .4rem 0 .8rem; }
-.detail-table-scroll th, .detail-table-scroll td { overflow-wrap: break-word; }
 .record-table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.badge-row { display: flex; flex-wrap: wrap; gap: .3rem; }
-.badge-wrap { white-space: normal; overflow-wrap: anywhere; text-transform: none; }
+.badge-row { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; }
+.badge-wrap { min-width: 0; white-space: normal; text-transform: none; }
 
 /* Record identifier, review status and its explanation. */
 .record-id { margin: -.1rem 0 .5rem; font-size: .9rem; color: var(--muted); }

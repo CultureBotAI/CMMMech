@@ -631,11 +631,12 @@ def test_narrow_layout_column_cannot_outgrow_the_viewport():
     assert re.search(r"\.browse-layout \{\s*grid-template-columns: minmax\(0, 1fr\);", narrow)
 
 
-def test_detail_table_cells_keep_whole_words():
-    """body's overflow-wrap:anywhere let a scrolled table crush a column and split its words."""
+def test_tables_and_cards_keep_whole_words():
+    """Let the frame scroll and the count move below its title before splitting words."""
     css = (TEMPLATES / "style.css").read_text(encoding="utf-8")
-    assert "overflow-wrap: anywhere;" in section(css, r"\nbody \{.*?\}")
-    assert ".detail-table-scroll th, .detail-table-scroll td { overflow-wrap: break-word; }" in css
+    assert "overflow-wrap: anywhere" not in section(css, r"\nbody \{.*?\}")
+    assert "overflow-x: auto" in section(css, r"\n\.record-table-scroll \{.*?\}")
+    assert "flex-wrap: wrap" in section(css, r"\n\.cards \.card-title \{.*?\}")
 
 
 @pytest.mark.parametrize("template", ["map.html", "graph.html"])
