@@ -13,12 +13,16 @@ import argparse
 import filecmp
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
 from collections import defaultdict
+from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -37,6 +41,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES_DIR = REPO_ROOT / "src" / "cmmmech" / "templates"
 RECORDS_DIR = REPO_ROOT / "data" / "records"
 PAGES_DIR = REPO_ROOT / "pages"
+TAXONMECH_IDS = REPO_ROOT / "conf" / "taxonmech_published_ids.txt"
+TAXONMECH_ROOT = "https://culturebotai.github.io/TaxonMech/pages/"
+TAXONMECH_SEARCH = TAXONMECH_ROOT + "browse.html?q="
 
 KIND_LABELS = {
     "element": "Elements",
@@ -93,12 +100,39 @@ PREFIX_URL = {
 }
 
 
+@cache
+def published_taxon_ids() -> frozenset[str]:
+    return frozenset(
+        line for line in TAXONMECH_IDS.read_text(encoding="ascii").splitlines()
+        if line and not line.startswith("#")
+    )
+
+
+def ncbi_taxon(value: object, *, viewer: bool = False) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"NCBITaxon:[1-9][0-9]*", value):
+        return False
+    if not viewer:
+        return True
+    # Only the TaxonMech viewer converts the digits to a JavaScript Number.
+    digits = value.removeprefix("NCBITaxon:")
+    return len(digits) <= 16 and int(digits) <= 2**53 - 1
+
+
 def curie_url(curie: str) -> str | None:
     if not isinstance(curie, str) or ":" not in curie:
         return None
     prefix, local = curie.split(":", 1)
+    if prefix == "NCBITaxon" and not ncbi_taxon(curie):
+        return None
     base = PREFIX_URL.get(prefix)
     return f"{base}{local}" if base else None
+
+
+def taxonmech_url(organism: dict[str, Any]) -> str:
+    oid = organism.get("id") or ""
+    if ncbi_taxon(oid, viewer=True) and oid in published_taxon_ids():
+        return f"{TAXONMECH_ROOT}taxon.html?id={oid}"
+    return TAXONMECH_SEARCH + quote(str(organism.get("label") or oid), safe="")
 
 
 def load_records() -> list[tuple[Path, dict[str, Any]]]:
@@ -127,6 +161,18 @@ def _collect_protein_example_tokens(pe: dict[str, Any], out: list[str]) -> None:
         out.extend(pe.get(field) or [])
     for go in pe.get("go_terms") or []:
         out.extend(filter(None, [go.get("id"), go.get("label")]))
+
+
+def curation_instant(timestamp: str) -> datetime:
+    """Compare events in UTC without depending on the build machine's time zone."""
+    instant = datetime.fromisoformat(str(timestamp).upper())
+    if instant.tzinfo is None:
+        raise ValueError("Curation timestamps must include a time zone")
+    return instant.astimezone(UTC)
+
+
+def curation_date(instant: datetime | None) -> str:
+    return instant.date().isoformat() if instant is not None else ""
 
 
 def prepare_record_data(path: Path, doc: dict[str, Any]) -> dict[str, Any]:
@@ -211,6 +257,7 @@ def prepare_record_data(path: Path, doc: dict[str, Any]) -> dict[str, Any]:
             evidence_boundary = ctx[:120] + ("…" if len(ctx) > 120 else "")
             break
 
+    history = doc.get("curation_history") or []
     return {
         "slug": slug,
         "name": name,
@@ -227,7 +274,11 @@ def prepare_record_data(path: Path, doc: dict[str, Any]) -> dict[str, Any]:
         "mechanism_processes": mechanism_processes,
         "organisms": organisms,
         "sources": doc.get("sources") or [],
-        "curation_history": doc.get("curation_history") or [],
+        "curation_history": history,
+        "latest_curation_at": max(
+            (curation_instant(event["timestamp"]) for event in history if event.get("timestamp")),
+            default=None,
+        ),
         "page": f"materials/{slug}.html",
         "search_text": search_text,
         "evidence_boundary": evidence_boundary,
@@ -283,13 +334,8 @@ def render(out_dir: Path) -> None:
     critical_materials_count = sum(1 for r in records_data if r["is_critical"])
 
     latest_curation = max(
-        (
-            str(ch.get("timestamp", ""))[:10]
-            for r in records_data
-            for ch in (r.get("curation_history") or [])
-            if ch.get("timestamp")
-        ),
-        default="",
+        (r["latest_curation_at"] for r in records_data if r["latest_curation_at"] is not None),
+        default=None,
     )
     digest_payload = json.dumps(
         [
@@ -307,7 +353,7 @@ def render(out_dir: Path) -> None:
     build_provenance = {
         "total_materials": total_materials,
         "total_mechanisms": total_mechanisms,
-        "latest_curation": latest_curation,
+        "latest_curation": curation_date(latest_curation),
         "corpus_digest": hashlib.sha256(digest_payload).hexdigest()[:12],
     }
     env.globals["build_provenance"] = build_provenance
@@ -400,7 +446,6 @@ def render(out_dir: Path) -> None:
     (out_dir / "map.html").write_text(map_html, encoding="utf-8")
 
     # Build and render graph.html (material -> process -> organism mechanism network)
-    from urllib.parse import quote
     graph_nodes: list[dict[str, Any]] = []
     graph_edges: list[dict[str, Any]] = []
     seen_nodes: set[str] = set()
@@ -536,10 +581,13 @@ def render(out_dir: Path) -> None:
             enriched_orgs = []
             for org in m.get("organisms") or []:
                 oid = org.get("id", "")
+                taxon_url = taxonmech_url(org)
                 enriched_orgs.append({
                     "id": oid,
                     "label": org.get("label", oid),
                     "url": curie_url(oid),
+                    "taxonmech_url": taxon_url,
+                    "taxonmech_search": taxon_url.startswith(TAXONMECH_SEARCH),
                 })
             m_copy["organisms"] = enriched_orgs
             enriched_mechs.append(m_copy)
@@ -548,6 +596,8 @@ def render(out_dir: Path) -> None:
         mat_html = env.get_template("material.html").render(
             root="../",
             r=rendered_r,
+            build_provenance=None,
+            record_updated=curation_date(r["latest_curation_at"]),
             source_path=source_path,
         )
         (out_dir / "materials" / f"{r['slug']}.html").write_text(mat_html, encoding="utf-8")
