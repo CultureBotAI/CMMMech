@@ -790,6 +790,19 @@ New rounds use the [structured review contract](docs/record-reviews.md).
 Before publishing through the squash queue, preserve the inspected source
 revisions using the [publication procedure](docs/record-review-profile.md#publishing-through-the-squash-queue).
 
+## Website
+
+The [schema page](pages/schema.html) explains the record fields defined in
+the [LinkML schema](src/cmmmech/schema/cmmmech.yaml). GitHub Pages serves
+the [404 page](pages/404.html) at missing addresses. Deployment copies it
+to the site root so its navigation also works from nested paths.
+
+[Downloads](pages/index.html#downloads) replaces the JSON navigation item.
+It links to the browsing summary and text map coordinates, plus two files
+built at deployment from the published records. `cmmmech-records.jsonl.gz`
+contains one complete record per line. `manifest.json` gives the record
+count, checksums and deployed revision.
+
 ## Sources
 
 Use the local [source-discovery skill](.claude/skills/cmmmech-discover-sources/SKILL.md)
