@@ -20,6 +20,13 @@
 <script>{% include "mech_tree/mech-tree.js" %}</script>
 <script>
 (() => {
+  // The tree uses the fragment for selection and focuses each new view itself.
+  history.scrollRestoration = "manual";
+  document.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main-content").focus();
+  });
+
   const categories = {{ kinds|tojson }}.map(([kind, count]) => {
     const label = kind.replaceAll("_", " ");
     return {id: label, label, kind, count};

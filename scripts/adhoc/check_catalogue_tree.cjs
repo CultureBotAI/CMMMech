@@ -48,6 +48,47 @@ async function checkLists(page, records, requests) {
   assert.ok(requests.every(name => name.includes("/tree/")));
 }
 
+async function checkSkip(page, url, scripted = true) {
+  await page.goto(url);
+  if (scripted) await page.locator(".mt-primary-id").waitFor();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  assert.equal(page.url(), scripted ? url : new URL("#main-content", url).href);
+  assert.ok(await page.locator("main:focus").count());
+  if (scripted) assert.equal(await page.locator(".mt-primary-id").textContent(), "cmmmech:cobaltite");
+}
+
+async function checkHistory(page, url) {
+  async function visibleFocus(target) {
+    const visible = await target.evaluate(async el => {
+      // Let the browser finish restoring the scroll position before checking focus.
+      let last = scrollY;
+      for (let still = 0; still < 4;) {
+        await new Promise(requestAnimationFrame);
+        still = scrollY === last ? still + 1 : 0;
+        last = scrollY;
+      }
+      const box = el.getBoundingClientRect();
+      return el === document.activeElement && box.top >= 0 && box.bottom <= innerHeight;
+    });
+    assert.ok(visible, "Expected visible focus on " + target);
+  }
+
+  await page.goto(url);
+  const next = page.getByRole("link", {name: "Next", exact: true});
+  await next.focus();
+  await visibleFocus(next);
+  await page.keyboard.press("Enter");
+  const heading = number => page.locator(".mt-heading").filter({hasText: "Page " + number + " of"});
+  await visibleFocus(heading(3));
+  for (const [action, number] of [["goBack", 2], ["goForward", 3]]) {
+    await page[action]();
+    await visibleFocus(heading(number));
+    await page.keyboard.press("Tab");
+    await visibleFocus(page.locator(".mt-record").first());
+  }
+}
+
 async function check(browser, base, width, checkLocalFiles) {
   const page = await browser.newPage({viewport: {width, height: 850}});
   const errors = [];
@@ -65,6 +106,13 @@ async function check(browser, base, width, checkLocalFiles) {
       const route = new URLSearchParams({group: row.group, category: row.category}).toString();
       counts.set(route, (counts.get(route) || 0) + 1);
     }
+    const minerals = new URL("catalogue-tree.html#group=Materials&category=mineral&page=2", base).href;
+    const plain = await browser.newPage({viewport: page.viewportSize(), javaScriptEnabled: false});
+    try { await checkSkip(plain, minerals, false); }
+    finally { await plain.close(); }
+    await checkSkip(page, minerals + "&record=cmmmech%3Acobaltite");
+    await page.goto("about:blank");
+    await checkHistory(page, minerals);
     await page.goto(new URL("index.html", base).href);
     const requests = [];
     page.on("request", request => {

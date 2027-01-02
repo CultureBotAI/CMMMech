@@ -444,6 +444,13 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 })();</script>
 <script>
 (() => {
+  // The tree uses the fragment for selection and focuses each new view itself.
+  history.scrollRestoration = "manual";
+  document.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main-content").focus();
+  });
+
   const categories = [["commodity", 36], ["element", 66], ["mineral", 462], ["mineral_group", 7], ["primary_resource", 31], ["secondary_resource", 112]].map(([kind, count]) => {
     const label = kind.replaceAll("_", " ");
     return {id: label, label, kind, count};
