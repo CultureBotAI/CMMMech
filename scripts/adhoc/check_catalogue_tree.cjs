@@ -54,8 +54,16 @@ async function checkSkip(page, url, scripted = true) {
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   assert.equal(page.url(), scripted ? url : new URL("#main-content", url).href);
-  assert.ok(await page.locator("main:focus").count());
+  assert.ok(await page.locator("main:focus-visible").count());
+  const title = page.locator("main h1");
+  const hasRing = () => title.evaluate(el => {
+    const style = getComputedStyle(el);
+    return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+  });
+  assert.ok(await hasRing(), "Skip should visibly mark the page title");
   if (scripted) assert.equal(await page.locator(".mt-primary-id").textContent(), "cmmmech:cobaltite");
+  await page.keyboard.press("Tab");
+  assert.equal(await hasRing(), false, "The title ring should follow keyboard focus");
 }
 
 async function checkHistory(page, url) {

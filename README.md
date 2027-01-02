@@ -845,8 +845,9 @@ or industrial deployment.
 
 ## Pages upload budget
 
-On 2 January 2027 the complete preview contained 748 files and 38,578,786
-bytes, including hidden files, the root 404 page and both downloads. A
+The earlier baseline from 2 January 2027 predates the paginated material tree.
+That preview contained 748 files and 38,578,786 bytes, including hidden
+files, the root 404 page and both downloads. A
 40-character deployment revision in place of `null` adds 38 bytes to the
 manifest, bringing the upload to 38,578,824 bytes before Pages compression.
 Adding 25% and rounding up to the next ten files and million bytes gives
