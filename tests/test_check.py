@@ -76,3 +76,8 @@ def test_check_rejects_a_committed_history_rewrite_against_the_ci_base(tmp_path,
     # already committed rewrite. This proves why CI must supply its event base.
     control = check(dict(env, CMMMECH_HISTORY_BASE="HEAD"))
     assert control.returncode == 0, control.stdout + control.stderr
+
+
+def test_readme_counts_match_material_records():
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([sys.executable, "scripts/readme_stats.py", "--check"], cwd=root, check=True)

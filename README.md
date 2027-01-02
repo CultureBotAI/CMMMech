@@ -8,10 +8,15 @@ The knowledge base provides a LinkML schema, an offline strict validator,
 tests, CI, and a growing reviewed corpus. Each record has a
 timestamped scientific review; synthetic test fixtures remain separate.
 
-The catalogue currently contains 662 material records.
+<!-- catalogue-counts:start -->
+The catalogue contains 714 material records. Of these, 502 describe
+613 curated mechanisms.
+<!-- catalogue-counts:end -->
 
-The [latest curation report](research/ingests/round120-frontier-20261024.md) links
-the new records, independent reviews, source dossiers and remaining evidence gaps.
+Browse [all material records](data/records/) or see the selected records below.
+The [Round 120 report](research/ingests/round120-frontier-20261024.md) links
+that batch to its reviews and sources. See also the
+[Round 117 corrections](research/ingests/round117-frontier-20261019-correction-20270101.md).
 
 | Material record | Curated evidence | Evidence boundary |
 |---|---|---|
@@ -62,18 +67,18 @@ the new records, independent reviews, source dossiers and remaining evidence gap
 | [Retzian-(Nd)](data/records/retzian-nd.yaml) | Natural Sterling Hill Mn-REE arsenate identity (`1982 s.p.`), holotype `NMNH 143762` EMPA chemistry, and orthorhombic `Pban` cell | Nd>Ce>La zoning vs retzian-(La) and calculated `H2O` stoichiometry retained; no extraction mechanism |
 | [Okanoganite-(Y)](data/records/okanoganite-y.yaml) | Natural Golden Horn batholith REE-Y-Ca-Na-Fe fluoro-borosilicate identity (`1987 s.p.`) and 2004 EMPA-SIMS-SREF `R3m` refinement | Light-element SIMS (`B`, `Be`, `Li`, `H`) and revised `[Si4B2O18]18-` modular vicanite-group formula preserved |
 | [Electrical steel](data/records/electrical-steel.yaml) | U.S. DOE 2023 Critical Material commodity identity and USGS ferrosilicon/steel supply-chain context | Non-microbial alloy commodity; distinct from elemental silicon and bulk carbon steel |
-| [Silicon carbide](data/records/silicon-carbide.yaml) | U.S. DOE 2023 Critical Material commodity identity and USGS manufactured-abrasive/semiconductor context | Manufactured abrasive/semiconductor commodity kept distinct from natural moissanite |
+| [Silicon carbide](data/records/silicon-carbide.yaml) | U.S. DOE 2023 critical material for energy and USGS manufactured abrasive | USGS trade totals do not separate semiconductor wafer grades from abrasive and metallurgical grades |
 | [Synthetic graphite](data/records/synthetic-graphite.yaml) | U.S. critical-mineral commodity identity and USGS Minerals Yearbook domestic shipment/trade context | Manufactured graphite kept distinct from natural graphite and unquantified anode recycling |
 | [Bainbridgeite-(NdCe)](data/records/bainbridgeite-ndce.yaml) | Natural carbonate identity, WDS chemistry, and triclinic P1 structure | Rim/core XRD domain overlap and calculated volatiles; no extraction mechanism |
 | [Piilonenite-(Nd)](data/records/piilonenite-nd.yaml) | Natural sodium-neodymium carbonate identity (`IMA:2025-031` / `2025-031b`) and hydrated layered chemistry | Chemical analogy to adamsite-(Y) and shomiokite-(Y) retained; no extraction mechanism |
-| [Mckelveyite-(Y)](data/records/mckelveyite-y.yaml) | Original 1965 Wyoming description and 2008 Val Malenco monoclinic 2M polytype structure | Pseudotrigonal twinning, BaCO3 admixture, and 1A vs 2M polytypism kept distinct from recovery |
+| [Mckelveyite-(Y)](data/records/mckelveyite-y.yaml) | 1965 Wyoming description and 2008 structure of the monoclinic 2M polytype from Val Malenco | The record distinguishes the triclinic 1A type material from the monoclinic 2M polytype |
 | [Adamsite-(Y)](data/records/adamsite-y.yaml) | Natural sodium-yttrium carbonate identity, triclinic P-1 structure, and TGA/DTG dehydration | Partial decarbonation to unindexed oxycarbonate residue is analytical, not recovery |
 | [Thomasclarkite-(Y)](data/records/thomasclarkite-y.yaml) | Natural sodium-yttrium bicarbonate identity, monoclinic P2 structure, and TG/DTG decomposition | Disordered bicarbonate groups and stoichiometric CO2/H2O partition retained |
 | [Petrukite](data/records/petrukite.yaml) | Natural Cu-Fe-Zn-Sn-In sulfide identity, WDS chemistry, and orthorhombic Pmn21 superstructure | Coupled In-Zn substitution and open boundary with sakuraiite; no processing claim |
 | [Ferrokësterite](data/records/ferrokesterite.yaml) | Natural Cligga mine Cu2FeSnS4 sulfide identity, WDS chemistry, and tetragonal I-4 cell | Polymorphism with stannite and solid solution with kësterite retained |
 | [Sakuraiite](data/records/sakuraiite.yaml) | Natural Ikuno mine (Cu,Zn,Fe)3(In,Sn)S4 re-examination and coupled substitution | Corrected low Ag content and open holotype X-ray crystallography noted |
-| [Ammonioborite](data/records/ammonioborite.yaml) | Natural Larderello ammonium borate identity, cold-water sassolite separation, and 1971 pentadecaborate formula | Historical 1933 oxide formula, 1971 `(NH4)3B15O20(OH)8(H2O)4` revision, and negative 20–30 °C synthesis retained |
-| [Weeksite](data/records/weeksite.yaml) | Natural potassium uranyl silicate identity (`1962 s.p.`) and 150 °C sealed-Pyrex hydrothermal synthesis | Historical 6SiO2 vs modern Si5O13 stoichiometry and qualitative synthesis yield boundary preserved |
+| [Ammonioborite](data/records/ammonioborite.yaml) | Natural Larderello ammonium borate and cold-water separation from sassolite | Room-temperature trials yielded a different hydrate. The 1971 formula is cited through the IMA list |
+| [Weeksite](data/records/weeksite.yaml) | Natural potassium uranyl silicate and laboratory synthesis in sealed Pyrex tubes at 150 °C | The record distinguishes the 1960 formula from the current IMA formula. The study reported no uranium conversion yield |
 | [Richetite](data/records/richetite.yaml) | Natural Shinkolobwe lead uranyl oxide hydrate identity and triclinic P1 structure | Disordered interlayer Pb/Fe/Mg sites and paywalled 2017 refinement boundary noted |
 | [Ezcurrite](data/records/ezcurrite.yaml) | Natural borate identity and laboratory thermal observations | Inferred reactions and unidentified products remain qualified |
 | [Rivadavite](data/records/rivadavite.yaml) | Natural borate identity and laboratory thermal observations | Later atomic structure note remains inaccessible |
@@ -751,6 +756,9 @@ keeps measured values, detection limits, sample dates and analysis dates distinc
   contradicts a mechanism. Validation is not scientific verification.
 
 ## Local Checks
+
+After adding records or changing mechanisms, run `uv run python scripts/readme_stats.py`
+to refresh the catalogue totals. `just check` verifies them against the YAML records.
 
 Fetch the retained review references before the first check in a new checkout:
 
