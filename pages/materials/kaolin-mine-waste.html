@@ -8,20 +8,21 @@
 <script src="../theme-toggle.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
   <a class="brand" href="../index.html">CMMMech</a>
-  <nav>
+  <nav aria-label="Site">
     <a href="../index.html">Home</a>
     <a href="../browse.html">Browse</a>
     <a href="../map.html">Text map</a>
     <a href="../graph.html">Mechanism graph</a>
-    <a href="../index.json">JSON</a>
-    <a href="https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml">Schema</a>
+    <a href="../index.html#downloads">Downloads</a>
+    <a href="../schema.html">Schema</a>
     <a href="https://github.com/CultureBotAI/CMMMech">GitHub</a>
     <a href="https://culturebotai.github.io/mechs/">All Mech projects</a>
   </nav>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <div class="page-top-bar">
   <div class="breadcrumbs">
     <a href="../index.html">CMMMech</a> &gt;
@@ -38,15 +39,31 @@
   Kaolin mine waste
   <span class="badge" style="font-size: .9rem; vertical-align: middle; margin-left: .4rem;">secondary resource</span>
 </h1>
+<p class="record-id">Record ID: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/data/records/kaolin-mine-waste.yaml"><code>cmmmech:kaolin-mine-waste</code></a></p>
+
+<div class="review-status">
+  <p><strong>Latest structured review:</strong> <span class="badge">pass with limitations</span>, <time datetime="2026-11-11T12:41:00Z">2026-11-11</time>, record review by an agent reviewer (claude-opus-4-6) · <a href="#structured-reviews">all 17 saved reviews</a></p>
+  <details class="status-meaning">
+    <summary>What this review status means</summary>
+    <p>A structured review is, in the review schema's words, “An immutable, scoped review observation, not permission to curate or proof of scientific truth.” Every saved review that includes this record is listed under <a href="#structured-reviews">Structured reviews</a>, newest first, with its reviewer.</p>
+    <ul>
+      <li>“A valid report does not certify scientific truth or authorize curation, Git publication, paid research, or status promotion.”</li>
+      <li>“Passing verdicts cannot conceal unresolved major/blocker findings or failed required checks.”</li>
+      <li>“An unknown or concerning assessment precludes plain <code>pass</code>; a qualified pass must state its limitations and still positively assess each actually reviewed target.”</li>
+      <li>“A newer clean review does not close an older issue.”</li>
+    </ul>
+    <p class="quote-source">Quoted from <a href="https://github.com/CultureBotAI/CMMMech/blob/main/docs/record-reviews.md">docs/record-reviews.md</a> and <a href="https://github.com/CultureBotAI/CMMMech/blob/main/schema/record_review.yaml">schema/record_review.yaml</a>. <a href="../index.html#curation">How records are curated and reviewed</a>.</p>
+  </details>
+</div>
 
 <p class="lede">Kaolin-bearing material discarded into mine waste dumps because iron impurities prevented commercialization, represented by high- and low-iron samples supplied by Caobar SA from Poveda de la Sierra, Guadalajara, Spain. The source describes waste from beds not exploited for sale; it does not establish that this is processing tailings. The mixed kaolinite-rich feed is distinct from a kaolinite mineral species, natural kaolin resource, elemental iron or an isolated recovered product. Secondary-resource scope follows its mine-discard status, not the source&#39;s conflicting descriptions of primary versus secondary geological origin. No criticality designation is inferred from constituents.</p>
 
 <p style="margin: .4rem 0 1rem; font-size: .9rem; color: var(--muted);">
   <strong>Explore across X-Mech:</strong>
-  <a href="https://culturebotai.github.io/MediaIngredientMech/app/?q=Kaolin%20mine%20waste">MediaIngredientMech</a> ·
-  <a href="https://culturebotai.github.io/CultureMech/app/?q=Kaolin%20mine%20waste">CultureMech</a> ·
-  <a href="https://culturebotai.github.io/CommunityMech/?q=Kaolin%20mine%20waste">CommunityMech</a> ·
-  <a href="https://culturebotai.github.io/HabitatMech/browse.html?q=Kaolin%20mine%20waste">HabitatMech</a> ·
+  <a href="https://culturebotai.github.io/MediaIngredientMech/browser.html?q=Kaolin%20mine%20waste">MediaIngredientMech</a> ·
+  <a href="https://culturebotai.github.io/CultureMech/app/browser.html?q=Kaolin%20mine%20waste">CultureMech</a> ·
+  <a href="https://culturebotai.github.io/CommunityMech/browser.html?q=Kaolin%20mine%20waste">CommunityMech</a> ·
+  <a href="https://culturebotai.github.io/HabitatMech/pages/browse.html?q=Kaolin%20mine%20waste">HabitatMech</a> ·
   <a href="https://culturebotai.github.io/TraitMech/pages/browse.html?q=Kaolin%20mine%20waste">TraitMech</a> ·
   <a href="../graph.html?q=Kaolin%20mine%20waste">CMMMech Network Graph</a>
 </p>
@@ -93,7 +110,8 @@
 
     <div style="margin-top: .7rem;">
       <strong style="font-size: .88rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">UniProt Protein Examples (3):</strong>
-      <table style="margin: .4rem 0; font-size: .88rem;">
+      <div class="record-table-scroll detail-table-scroll" role="region" aria-label="UniProt protein examples for Limited culture-associated iron leaching in EDTA-containing medium" tabindex="0">
+      <table style="font-size: .88rem;">
         <thead>
           <tr>
             <th scope="col">UniProtKB</th>
@@ -114,7 +132,8 @@
 <br>Gene: <code>CAB88_23625</code>            </td>
             <td>
               <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><em>Bacillus thuringiensis</em></a>
-              <br><span style="font-size: .78rem; color: var(--muted);"><code>NCBITaxon:1428</code> · UP000194143</span>
+              <br><span style="font-size: .78rem; color: var(--muted);"><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><code>NCBITaxon:1428</code></a>
+ · <a href="https://www.uniprot.org/proteomes/UP000194143" target="_blank" rel="noopener"><code>UP000194143</code></a></span>
             </td>
             <td>
               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR011278" target="_blank" rel="noopener"><code>InterPro:IPR011278</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR016142" target="_blank" rel="noopener"><code>InterPro:IPR016142</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR016143" target="_blank" rel="noopener"><code>InterPro:IPR016143</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR002020" target="_blank" rel="noopener"><code>InterPro:IPR002020</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR024176" target="_blank" rel="noopener"><code>InterPro:IPR024176</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR036969" target="_blank" rel="noopener"><code>InterPro:IPR036969</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00285" target="_blank" rel="noopener"><code>Pfam:PF00285</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/TIGR01800" target="_blank" rel="noopener"><code>NCBIfam:TIGR01800</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/NF010637" target="_blank" rel="noopener"><code>NCBIfam:NF010637</code></a><br>              <a href="http://purl.obolibrary.org/obo/GO_0005829" target="_blank" rel="noopener"><code>GO:0005829</code></a> (cytosol),               <a href="http://purl.obolibrary.org/obo/GO_0036440" target="_blank" rel="noopener"><code>GO:0036440</code></a> (citrate synthase activity),               <a href="http://purl.obolibrary.org/obo/GO_0005975" target="_blank" rel="noopener"><code>GO:0005975</code></a> (carbohydrate metabolic process),               <a href="http://purl.obolibrary.org/obo/GO_0006099" target="_blank" rel="noopener"><code>GO:0006099</code></a> (tricarboxylic acid cycle)            </td>
@@ -132,10 +151,11 @@
 <br>Gene: <code>ldh</code>            </td>
             <td>
               <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><em>Bacillus thuringiensis</em></a>
-              <br><span style="font-size: .78rem; color: var(--muted);"><code>NCBITaxon:1428</code> · UP000194143</span>
+              <br><span style="font-size: .78rem; color: var(--muted);"><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><code>NCBITaxon:1428</code></a>
+ · <a href="https://www.uniprot.org/proteomes/UP000194143" target="_blank" rel="noopener"><code>UP000194143</code></a></span>
             </td>
             <td>
-              <a href="https://www.ebi.ac.uk/intenz/query?cmd=SearchEC&amp;ec=1.1.1.27" target="_blank" rel="noopener"><code>EC:1.1.1.27</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001557" target="_blank" rel="noopener"><code>InterPro:IPR001557</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR011304" target="_blank" rel="noopener"><code>InterPro:IPR011304</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR018177" target="_blank" rel="noopener"><code>InterPro:IPR018177</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR022383" target="_blank" rel="noopener"><code>InterPro:IPR022383</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001236" target="_blank" rel="noopener"><code>InterPro:IPR001236</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR015955" target="_blank" rel="noopener"><code>InterPro:IPR015955</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR036291" target="_blank" rel="noopener"><code>InterPro:IPR036291</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF02866" target="_blank" rel="noopener"><code>Pfam:PF02866</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00056" target="_blank" rel="noopener"><code>Pfam:PF00056</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/TIGR01771" target="_blank" rel="noopener"><code>NCBIfam:TIGR01771</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/NF000824" target="_blank" rel="noopener"><code>NCBIfam:NF000824</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/NF004863" target="_blank" rel="noopener"><code>NCBIfam:NF004863</code></a><br>              <a href="http://purl.obolibrary.org/obo/GO_0005737" target="_blank" rel="noopener"><code>GO:0005737</code></a> (cytoplasm),               <a href="http://purl.obolibrary.org/obo/GO_0004459" target="_blank" rel="noopener"><code>GO:0004459</code></a> (L-lactate dehydrogenase (NAD+) activity),               <a href="http://purl.obolibrary.org/obo/GO_0006096" target="_blank" rel="noopener"><code>GO:0006096</code></a> (glycolytic process),               <a href="http://purl.obolibrary.org/obo/GO_0006089" target="_blank" rel="noopener"><code>GO:0006089</code></a> (lactate metabolic process)            </td>
+              <a href="https://enzyme.expasy.org/EC/1.1.1.27" target="_blank" rel="noopener"><code>EC:1.1.1.27</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001557" target="_blank" rel="noopener"><code>InterPro:IPR001557</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR011304" target="_blank" rel="noopener"><code>InterPro:IPR011304</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR018177" target="_blank" rel="noopener"><code>InterPro:IPR018177</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR022383" target="_blank" rel="noopener"><code>InterPro:IPR022383</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR001236" target="_blank" rel="noopener"><code>InterPro:IPR001236</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR015955" target="_blank" rel="noopener"><code>InterPro:IPR015955</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR036291" target="_blank" rel="noopener"><code>InterPro:IPR036291</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF02866" target="_blank" rel="noopener"><code>Pfam:PF02866</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF00056" target="_blank" rel="noopener"><code>Pfam:PF00056</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/TIGR01771" target="_blank" rel="noopener"><code>NCBIfam:TIGR01771</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/NF000824" target="_blank" rel="noopener"><code>NCBIfam:NF000824</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/NF004863" target="_blank" rel="noopener"><code>NCBIfam:NF004863</code></a><br>              <a href="http://purl.obolibrary.org/obo/GO_0005737" target="_blank" rel="noopener"><code>GO:0005737</code></a> (cytoplasm),               <a href="http://purl.obolibrary.org/obo/GO_0004459" target="_blank" rel="noopener"><code>GO:0004459</code></a> (L-lactate dehydrogenase (NAD+) activity),               <a href="http://purl.obolibrary.org/obo/GO_0006096" target="_blank" rel="noopener"><code>GO:0006096</code></a> (glycolytic process),               <a href="http://purl.obolibrary.org/obo/GO_0006089" target="_blank" rel="noopener"><code>GO:0006089</code></a> (lactate metabolic process)            </td>
             <td>
               NAD-dependent L-lactate dehydrogenase Ldh (EC 1.1.1.27; locus CAB88_25135) catalyzing fermentative reduction of pyruvate to L-lactate during catabolism of 20 g/L glucose.
 [<a href="#source-sanchez_palencia_2022"><code>sanchez_palencia_2022</code></a>][<a href="#source-uniprot_bacillus_thuringiensis_organic_fatty_acids"><code>uniprot_bacillus_thuringiensis_organic_fatty_acids</code></a>]<br><span style="font-size: .82rem; color: var(--muted);">Grounded to species-rank Bacillus thuringiensis reference proteome UP000194143 (NCBITaxon:1428; ldh / CAB88_25135, UniProtKB:A0A0K0QJ28; 314 aa), selected to match the species-rank mechanism taxon without asserting subspecific strain assignment for Bacillus thuringiensis EB63 in Sanchez-Palencia et al. (2022).</span>            </td>
@@ -150,16 +170,18 @@
 <br>Gene: <code>fabH</code>            </td>
             <td>
               <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><em>Bacillus thuringiensis</em></a>
-              <br><span style="font-size: .78rem; color: var(--muted);"><code>NCBITaxon:1428</code> · UP000194143</span>
+              <br><span style="font-size: .78rem; color: var(--muted);"><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><code>NCBITaxon:1428</code></a>
+ · <a href="https://www.uniprot.org/proteomes/UP000194143" target="_blank" rel="noopener"><code>UP000194143</code></a></span>
             </td>
             <td>
-              <a href="https://www.ebi.ac.uk/intenz/query?cmd=SearchEC&amp;ec=2.3.1.180" target="_blank" rel="noopener"><code>EC:2.3.1.180</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR013747" target="_blank" rel="noopener"><code>InterPro:IPR013747</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR013751" target="_blank" rel="noopener"><code>InterPro:IPR013751</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR004655" target="_blank" rel="noopener"><code>InterPro:IPR004655</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR016039" target="_blank" rel="noopener"><code>InterPro:IPR016039</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF08545" target="_blank" rel="noopener"><code>Pfam:PF08545</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF08541" target="_blank" rel="noopener"><code>Pfam:PF08541</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/TIGR00747" target="_blank" rel="noopener"><code>NCBIfam:TIGR00747</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/NF006829" target="_blank" rel="noopener"><code>NCBIfam:NF006829</code></a><br>              <a href="http://purl.obolibrary.org/obo/GO_0005737" target="_blank" rel="noopener"><code>GO:0005737</code></a> (cytoplasm),               <a href="http://purl.obolibrary.org/obo/GO_0004315" target="_blank" rel="noopener"><code>GO:0004315</code></a> (3-oxoacyl-[acyl-carrier-protein] synthase activity),               <a href="http://purl.obolibrary.org/obo/GO_0033818" target="_blank" rel="noopener"><code>GO:0033818</code></a> (beta-ketoacyl-acyl-carrier-protein synthase III activity),               <a href="http://purl.obolibrary.org/obo/GO_0006633" target="_blank" rel="noopener"><code>GO:0006633</code></a> (fatty acid biosynthetic process)            </td>
+              <a href="https://enzyme.expasy.org/EC/2.3.1.180" target="_blank" rel="noopener"><code>EC:2.3.1.180</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR013747" target="_blank" rel="noopener"><code>InterPro:IPR013747</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR013751" target="_blank" rel="noopener"><code>InterPro:IPR013751</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR004655" target="_blank" rel="noopener"><code>InterPro:IPR004655</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR016039" target="_blank" rel="noopener"><code>InterPro:IPR016039</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF08545" target="_blank" rel="noopener"><code>Pfam:PF08545</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/pfam/PF08541" target="_blank" rel="noopener"><code>Pfam:PF08541</code></a><br>              <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/TIGR00747" target="_blank" rel="noopener"><code>NCBIfam:TIGR00747</code></a>,               <a href="https://www.ebi.ac.uk/interpro/entry/ncbifam/NF006829" target="_blank" rel="noopener"><code>NCBIfam:NF006829</code></a><br>              <a href="http://purl.obolibrary.org/obo/GO_0005737" target="_blank" rel="noopener"><code>GO:0005737</code></a> (cytoplasm),               <a href="http://purl.obolibrary.org/obo/GO_0004315" target="_blank" rel="noopener"><code>GO:0004315</code></a> (3-oxoacyl-[acyl-carrier-protein] synthase activity),               <a href="http://purl.obolibrary.org/obo/GO_0033818" target="_blank" rel="noopener"><code>GO:0033818</code></a> (beta-ketoacyl-acyl-carrier-protein synthase III activity),               <a href="http://purl.obolibrary.org/obo/GO_0006633" target="_blank" rel="noopener"><code>GO:0006633</code></a> (fatty acid biosynthetic process)            </td>
             <td>
               Beta-ketoacyl-[acyl-carrier-protein] synthase III FabH (EC 2.3.1.180; locus CAB88_05480) catalyzing the initiating condensation step of bacterial fatty acid biosynthesis.
 [<a href="#source-sanchez_palencia_2022"><code>sanchez_palencia_2022</code></a>][<a href="#source-uniprot_bacillus_thuringiensis_organic_fatty_acids"><code>uniprot_bacillus_thuringiensis_organic_fatty_acids</code></a>]<br><span style="font-size: .82rem; color: var(--muted);">Grounded to species-rank Bacillus thuringiensis reference proteome UP000194143 (NCBITaxon:1428; fabH / CAB88_05480, UniProtKB:A0A0G3E229; 310 aa), selected to match the species-rank mechanism taxon without asserting subspecific strain assignment for Bacillus thuringiensis EB63 in Sanchez-Palencia et al. (2022).</span>            </td>
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <div style="margin-top: .6rem;">
@@ -266,9 +288,9 @@
   <div class="mechanism-box" id="causal-graph-bacillus_kaolin_waste_iron_impurity_leaching_graph">
     <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem;">
       <h4 style="margin: 0; font-size: 1.12rem;">Bacillus thuringiensis EB63 glucose/EDTA-conditioned trace iron impurity leaching from Poveda de la Sierra kaolin mine-dump waste</h4>
-      <div>
+      <div class="badge-row">
         <span class="badge">REPRESENTATIVE EXAMPLE</span>
-        <a href="#mechanism-bacillus_iron_impurity_leaching" class="badge" style="text-decoration: none;">Mechanism: <code>bacillus_iron_impurity_leaching</code></a>
+        <a href="#mechanism-bacillus_iron_impurity_leaching" class="badge badge-wrap" style="text-decoration: none;">Mechanism: <code>bacillus_iron_impurity_leaching</code></a>
       </div>
     </div>
     <p style="margin: .5rem 0; font-size: .94rem;">Causal pathway linking representative Bacillus thuringiensis enzymes Citrate synthase (UniProtKB:A0A0K0QI82), L-lactate dehydrogenase Ldh (UniProtKB:A0A0K0QJ28), and Beta-ketoacyl-ACP synthase III FabH (UniProtKB:A0A0G3E229) to catabolism of 20 g/L glucose in medium containing 0.75 g/L disodium EDTA, broth acidification from initial pH 7.5 (plotted ~6.8) to ~pH 4.5 over 14 days, GC-MS detection of lauric acid after derivatization, and trace iron mobilization (0.83% maximum iron elimination, &lt;1%, with high-iron D2 day-7 peaking at 14.9 mg/L total Fe by AAS and substantial iron leaching already occurring in the uninoculated glucose + EDTA medium control, vs 32.21% max iron removal in 100 mM oxalic + citric acid chemical leaching) from Poveda de la Sierra kaolin mine-dump waste (high-iron 3.06 wt% Fe2O3 and low-iron 0.34 wt% Fe2O3) in Sanchez-Palencia et al. (2022).</p>
@@ -332,7 +354,8 @@
   </div>
 </figure>
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Nodes (6):</strong>
-    <table style="margin: .4rem 0 .8rem; font-size: .88rem;">
+    <div class="record-table-scroll detail-table-scroll" role="region" aria-label="Causal nodes of Bacillus thuringiensis EB63 glucose/EDTA-conditioned trace iron impurity leaching from Poveda de la Sierra kaolin mine-dump waste" tabindex="0">
+    <table style="font-size: .88rem;">
       <thead>
         <tr>
           <th scope="col">Node</th>
@@ -368,14 +391,14 @@
                 <a href="https://www.uniprot.org/uniprotkb/A0A0K0QI82" target="_blank" rel="noopener"><code>UniProtKB:A0A0K0QI82</code></a>
                 (A0A0K0QI82_BACTU, <span class="badge" style="font-size: .7rem;">TREMBL</span>)
                 — <strong>Citrate synthase</strong>
-[<code>CAB88_23625</code>]                in <em>Bacillus thuringiensis</em> (<code>NCBITaxon:1428</code>) · <code>UP000194143</code>.
+[<code>CAB88_23625</code>]                in <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><em>Bacillus thuringiensis</em> (<code>NCBITaxon:1428</code>)</a> · <a href="https://www.uniprot.org/proteomes/UP000194143" target="_blank" rel="noopener"><code>UP000194143</code></a>.
                 <span>Citrate synthase (locus CAB88_23625) catalyzing citrate formation in the tricarboxylic acid cycle during heterotrophic growth in 20 g/L glucose mineral medium.</span>
 [<a href="#source-sanchez_palencia_2022"><code>sanchez_palencia_2022</code></a>][<a href="#source-uniprot_bacillus_thuringiensis_organic_fatty_acids"><code>uniprot_bacillus_thuringiensis_organic_fatty_acids</code></a>]<div style="font-size: .8rem; color: var(--muted);">Grounded to species-rank Bacillus thuringiensis reference proteome UP000194143 (NCBITaxon:1428; CAB88_23625, UniProtKB:A0A0K0QI82; 371 aa), selected to match the species-rank mechanism taxon without asserting subspecific strain assignment for wastewater-reactor isolate no. 91 (Bacillus thuringiensis EB63, no GenBank accession supplied) in Sanchez-Palencia et al. (2022).</div>              </div>
               <div style="margin-bottom: .25rem;">
                 <a href="https://www.uniprot.org/uniprotkb/A0A0K0QJ28" target="_blank" rel="noopener"><code>UniProtKB:A0A0K0QJ28</code></a>
                 (A0A0K0QJ28_BACTU, <span class="badge" style="font-size: .7rem;">TREMBL</span>)
                 — <strong>L-lactate dehydrogenase</strong>
-[<code>ldh</code>]                in <em>Bacillus thuringiensis</em> (<code>NCBITaxon:1428</code>) · <code>UP000194143</code>.
+[<code>ldh</code>]                in <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><em>Bacillus thuringiensis</em> (<code>NCBITaxon:1428</code>)</a> · <a href="https://www.uniprot.org/proteomes/UP000194143" target="_blank" rel="noopener"><code>UP000194143</code></a>.
                 <span>NAD-dependent L-lactate dehydrogenase Ldh (EC 1.1.1.27; locus CAB88_25135) catalyzing fermentative reduction of pyruvate to L-lactate during catabolism of 20 g/L glucose.</span>
 [<a href="#source-sanchez_palencia_2022"><code>sanchez_palencia_2022</code></a>][<a href="#source-uniprot_bacillus_thuringiensis_organic_fatty_acids"><code>uniprot_bacillus_thuringiensis_organic_fatty_acids</code></a>]<div style="font-size: .8rem; color: var(--muted);">Grounded to species-rank Bacillus thuringiensis reference proteome UP000194143 (NCBITaxon:1428; ldh / CAB88_25135, UniProtKB:A0A0K0QJ28; 314 aa), selected to match the species-rank mechanism taxon without asserting subspecific strain assignment for Bacillus thuringiensis EB63 in Sanchez-Palencia et al. (2022).</div>              </div>
             </div>
@@ -396,7 +419,7 @@
                 <a href="https://www.uniprot.org/uniprotkb/A0A0G3E229" target="_blank" rel="noopener"><code>UniProtKB:A0A0G3E229</code></a>
                 (A0A0G3E229_BACTU, <span class="badge" style="font-size: .7rem;">TREMBL</span>)
                 — <strong>Beta-ketoacyl-[acyl-carrier-protein] synthase III</strong>
-[<code>fabH</code>]                in <em>Bacillus thuringiensis</em> (<code>NCBITaxon:1428</code>) · <code>UP000194143</code>.
+[<code>fabH</code>]                in <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1428" target="_blank" rel="noopener"><em>Bacillus thuringiensis</em> (<code>NCBITaxon:1428</code>)</a> · <a href="https://www.uniprot.org/proteomes/UP000194143" target="_blank" rel="noopener"><code>UP000194143</code></a>.
                 <span>Beta-ketoacyl-[acyl-carrier-protein] synthase III FabH (EC 2.3.1.180; locus CAB88_05480) catalyzing the initiating condensation step of bacterial fatty acid biosynthesis.</span>
 [<a href="#source-sanchez_palencia_2022"><code>sanchez_palencia_2022</code></a>][<a href="#source-uniprot_bacillus_thuringiensis_organic_fatty_acids"><code>uniprot_bacillus_thuringiensis_organic_fatty_acids</code></a>]<div style="font-size: .8rem; color: var(--muted);">Grounded to species-rank Bacillus thuringiensis reference proteome UP000194143 (NCBITaxon:1428; fabH / CAB88_05480, UniProtKB:A0A0G3E229; 310 aa), selected to match the species-rank mechanism taxon without asserting subspecific strain assignment for Bacillus thuringiensis EB63 in Sanchez-Palencia et al. (2022).</div>              </div>
             </div>
@@ -440,6 +463,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <strong style="font-size: .86rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;">Causal Edges (6):</strong>
     <ul style="margin: .4rem 0 0; padding-left: 1.2rem; font-size: .88rem;">
@@ -469,7 +493,7 @@
   <h2>Sources &amp; References</h2>
   <ol style="padding-left: 1.2rem; margin: .4rem 0;">
     <li id="source-sanchez_palencia_2022" style="margin-bottom: .6rem; font-size: .92rem;">
-      <strong>sanchez_palencia_2022</strong>: Sanchez-Palencia et al. (2022). Iron Removal from Kaolin Waste Dumps by Chemical (Oxalic and Citric Acids) and Biological (Bacillus Strain) Leaching. Clays and Clay Minerals 70(3):386-404. DOI 10.1007/s42860-022-00192-7. Original Springer version published 7 July 2022; complete 19-page PDF, Tables 1-4 and Figures 1-12 inspected. The later Cambridge/Crossref online date is not a separate experiment.
+      <strong>sanchez_palencia_2022</strong>: Sanchez-Palencia et al. (2022). Iron Removal from Kaolin Waste Dumps by Chemical (Oxalic and Citric Acids) and Biological (Bacillus Strain) Leaching. Clays and Clay Minerals 70(3):386-404. <a href="https://doi.org/10.1007/s42860-022-00192-7">DOI 10.1007/s42860-022-00192-7</a>. Original Springer version published 7 July 2022; complete 19-page PDF, Tables 1-4 and Figures 1-12 inspected. The later Cambridge/Crossref online date is not a separate experiment.
       <br><a href="https://doi.org/10.1007/s42860-022-00192-7" target="_blank" rel="noopener" style="font-size: .85rem; word-break: break-all;">https://doi.org/10.1007/s42860-022-00192-7</a>
       <span style="font-size: .82rem; color: var(--muted);">(accessed 2026-10-11)</span>
     </li>
@@ -493,6 +517,7 @@
 
 <div class="detail-section">
   <h2>Curation History</h2>
+  <div class="record-table-scroll detail-table-scroll" role="region" aria-label="Curation history of Kaolin mine waste" tabindex="0">
   <table style="font-size: .88rem;">
     <thead>
       <tr>
@@ -529,14 +554,157 @@
       </tr>
     </tbody>
   </table>
+  </div>
+</div>
+
+<div class="detail-section" id="structured-reviews">
+  <h2>Structured Reviews (17)</h2>
+  <p class="section-note">Saved review observations that include this record, newest first. Each links its review bundle on GitHub; <code>review.yaml</code> beside it is authoritative.</p>
+  <div class="record-table-scroll detail-table-scroll" role="region" aria-label="Structured reviews of Kaolin mine waste" tabindex="0">
+  <table style="font-size: .88rem;">
+    <thead>
+      <tr>
+        <th scope="col">Finished</th>
+        <th scope="col">Review</th>
+        <th scope="col">Scope</th>
+        <th scope="col">Verdict</th>
+        <th scope="col">Reviewer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><time datetime="2026-11-11T12:41:00Z">2026-11-11</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261111T124100Z-kaolin-mine-waste-cycle14-stage2-causal-graphs-rereview/review.md">Cycle 14 Stage 2 causal_graphs and UniProtKB grounding re-review of Kaolin mine waste (cmmmech:kaolin-mine-waste) after Issue #1000 alignment</a></td>
+        <td>record</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-10T22:51:00Z">2026-11-10</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261110T225100Z-kaolin-mine-waste-cycle14-stage2-causal-graphs-review/review.md">Cycle 14 Stage 2 causal_graphs and UniProtKB grounding review of Kaolin mine waste (cmmmech:kaolin-mine-waste)</a></td>
+        <td>record</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-10T08:50:05Z">2026-11-10</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261110T085005Z-cycle13-stage4-secondary-resource-cohort-review/review.md">Cycle 13 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-09T20:30:05Z">2026-11-09</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261109T203005Z-cycle12-stage4-secondary-resource-cohort-review/review.md">Cycle 12 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-09T04:15:05Z">2026-11-09</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261109T041505Z-cycle11-stage4-secondary-resource-cohort-review/review.md">Cycle 11 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-06T09:00:05Z">2026-11-06</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261106T090005Z-cycle10-stage4-secondary-resource-cohort-review/review.md">Cycle 10 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-05T20:20:05Z">2026-11-05</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261105T202005Z-cycle9-stage4-secondary-resource-cohort-review/review.md">Cycle 9 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-05T00:55:05Z">2026-11-05</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261105T005505Z-cycle8-stage4-secondary-resource-cohort-review/review.md">Cycle 8 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-11-04T12:45:05Z">2026-11-04</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261104T124505Z-cycle7-stage4-secondary-resource-cohort-review/review.md">Cycle 7 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-31T13:20:05Z">2026-10-31</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261031T132005Z-cycle6-stage4-secondary-resource-cohort-review/review.md">Cycle 6 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-30T20:10:05Z">2026-10-30</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261030T201005Z-cycle5-stage4-secondary-resource-cohort-review/review.md">Cycle 5 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-30T08:45:05Z">2026-10-30</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261030T084505Z-cycle4-stage4-secondary-resource-cohort-review/review.md">Cycle 4 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-24T02:45:05Z">2026-10-24</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261024T024505Z-cycle3-stage4-secondary-resource-cohort-review/review.md">Cycle 3 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-22T11:50:05Z">2026-10-22</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261022T115005Z-cycle2-stage4-secondary-resource-cohort-review/review.md">Cycle 2 Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-22T02:58:05Z">2026-10-22</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261022T025805Z-stage4-secondary-resource-cohort-review/review.md">Stage 4 full-cohort review: secondary_resource records (111/111)</a></td>
+        <td>category</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (claude-opus-4-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-11T19:19:38.529958Z">2026-10-11</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261011T191938Z-kaolin-mine-waste-round31-resolution/review.md">Independent scientific successor review of kaolin mine waste and issue110 correction</a></td>
+        <td>record</td>
+        <td><span class="badge">pass with limitations</span></td>
+        <td>agent (GPT-6)</td>
+      </tr>
+      <tr>
+        <td><time datetime="2026-10-11T19:16:28.786008Z">2026-10-11</time></td>
+        <td><a href="https://github.com/CultureBotAI/CMMMech/blob/main/reviews/structured/20261011T191628Z-kaolin-mine-waste-round31-initial/review.md">Independent scientific review of kaolin mine waste: bounded repeat-experiment wording</a></td>
+        <td>record</td>
+        <td><span class="badge">needs curation</span><br>partial</td>
+        <td>agent (GPT-6)</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
 </div>
 
 <p class="history" style="font-size: .85rem; color: var(--muted); margin-top: 1.5rem;">
   Record source: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/data/records/kaolin-mine-waste.yaml"><code>data/records/kaolin-mine-waste.yaml</code></a>
+  · <a href="https://github.com/CultureBotAI/CMMMech/edit/main/data/records/kaolin-mine-waste.yaml">Edit on GitHub</a>
+  · <a href="https://github.com/CultureBotAI/CMMMech/issues/new?title=Problem%20with%20cmmmech%3Akaolin-mine-waste&amp;body=https%3A%2F%2Fculturebotai.github.io%2FCMMMech%2Fpages%2Fmaterials%2Fkaolin-mine-waste.html">Report a problem with this record</a>
 </p>
 </main>
 <footer>
-  <p><strong>CMMMech</strong> · Critical Materials and Minerals Mechanism Ontology · data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE-CODE">BSD-3-Clause</a> · <a href="../index.json" download>Download index.json</a> · <a href="../corpus_map.json" download>Download corpus_map.json</a> · <a href="https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml">LinkML schema</a> · generated by <code>scripts/render_pages.py</code> (record updated 2026-11-11)</p>
+  <p><strong>CMMMech</strong> · Critical Materials and Minerals Mechanism Ontology · <a href="../index.html#downloads">Downloads</a> · <a href="../index.json" download>Download index.json</a> · <a href="../corpus_map.json" download>Download corpus_map.json</a> · <a href="../schema.html">LinkML schema</a> (<a href="https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml">YAML</a>) · generated by <code>scripts/render_pages.py</code> (record updated 2026-11-11)</p>
+  <p class="license">Project data: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE-DATA">CC BY 4.0</a>. Code: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE-CODE">BSD-3-Clause</a>. Third-party source material keeps its own terms (<a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE">licence scope</a>).</p>
   <p class="fam">
     <a href="https://culturebotai.github.io/CultureMech/">CultureMech</a> ·
     <a href="https://culturebotai.github.io/MediaIngredientMech/">MediaIngredientMech</a> ·

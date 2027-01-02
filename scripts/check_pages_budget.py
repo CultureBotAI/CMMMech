@@ -3,8 +3,8 @@
 import sys
 from pathlib import Path
 
-MAX_FILES = 930
-MAX_BYTES = 35_000_000
+MAX_FILES = 940
+MAX_BYTES = 49_000_000
 
 
 def check_budget(site: Path) -> None:

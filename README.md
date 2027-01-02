@@ -781,6 +781,9 @@ revision:
 bash scripts/check_vendored_sync.sh
 ```
 
+The search test runs the browser filter with Node.js. Make sure `node` is on
+your PATH for `just check`. It uses only built-in modules.
+
 Each record belongs in `data/records/<slug>.yaml`. See
 [the record guide](docs/records.md) and the packaged
 [LinkML schema](src/cmmmech/schema/cmmmech.yaml). Validation rejects unknown
@@ -800,6 +803,23 @@ New rounds use the [structured review contract](docs/record-reviews.md).
 Before publishing through the squash queue, preserve the inspected source
 revisions using the [publication procedure](docs/record-review-profile.md#publishing-through-the-squash-queue).
 
+## Website
+
+The [schema page](pages/schema.html) explains the record fields defined in
+the [LinkML schema](src/cmmmech/schema/cmmmech.yaml). GitHub Pages serves
+the [404 page](pages/404.html) at missing addresses. Deployment copies it
+to the site root so its navigation also works from nested paths.
+
+[Downloads](pages/index.html#downloads) replaces the JSON navigation item.
+It links to the browsing summary and text map coordinates, plus two files
+built at deployment from the published records. `cmmmech-records.jsonl.gz`
+contains one complete record per line. `manifest.json` gives the record
+count, checksums and deployed revision.
+
+Run `just render` to refresh the tracked pages and `just render-check` to
+check them for drift. Run `just stage-site` and check `build/site/` as the site root. Deployment stamps the revision. The tracked pages omit the two generated downloads.
+Serve the preview at `/CMMMech/` to follow the root 404 page’s absolute links.
+
 ## Sources
 
 Use the local [source-discovery skill](.claude/skills/cmmmech-discover-sources/SKILL.md)
@@ -817,22 +837,29 @@ or industrial deployment.
 
 ## Pages upload budget
 
-The staged site contained 743 files and 27,789,898 uncompressed bytes at
-`f5b6d30c0e61`. Adding 25% and rounding up to the next ten files and million
-bytes gives limits of 930 files and 35,000,000 bytes. The Pages workflow
-checks the upload directory immediately before upload, including hidden
-files and any assets generated during staging.
+On 2 January 2027 the complete preview contained 748 files and 38,578,786
+bytes, including hidden files, the root 404 page and both downloads. A
+40-character deployment revision in place of `null` adds 38 bytes to the
+manifest, bringing the upload to 38,578,824 bytes before Pages compression.
+Adding 25% and rounding up to the next ten files and million bytes gives
+limits of 940 files and 49,000,000 bytes. The workflow checks both limits
+after export and before upload.
 
-To reproduce the check from a clean checkout, run
+To repeat the count from the tracked pages in a clean checkout, run
 
 ```bash
 mkdir -p build
 site=$(mktemp -d build/site.XXXXXX)
 cp index.html "$site/"
 cp -r pages "$site/"
+cp pages/404.html "$site/404.html"
 touch "$site/.nojekyll"
+uv run --locked python scripts/export_records.py --out "$site/pages/downloads"
 python3 scripts/check_pages_budget.py "$site"
 ```
+
+The exporter writes `cmmmech-records.jsonl.gz` and `manifest.json`. The
+local command leaves the revision unset, as `just stage-site` does.
 
 ## Integration Status
 
