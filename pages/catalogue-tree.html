@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Material tree · CMMMech</title>
 <link rel="stylesheet" href="style.css">
-<!-- Shared Mech viewer from CultureBotAI/ProteinTraitsMech at 9352c9602571c3e74a8eecfc0b5a45dbd8f11bc5.
+<!-- Shared Mech viewer from CultureBotAI/ProteinTraitsMech at 9e47cafc5424d4135582ddd7150f41afddadd1ed.
 Copyright (c) 2026 ProteinTraitsMech Contributors.
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
@@ -124,25 +124,34 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 <script src="theme-toggle.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
   <a class="brand" href="index.html">CMMMech</a>
-  <nav>
+  <nav aria-label="Site">
     <a href="index.html">Home</a>
     <a href="browse.html">Browse</a>
     <a href="map.html">Text map</a>
     <a href="graph.html">Mechanism graph</a>
-    <a href="index.json">JSON</a>
-    <a href="https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml">Schema</a>
+    <a href="index.html#downloads">Downloads</a>
+    <a href="schema.html">Schema</a>
     <a href="https://github.com/CultureBotAI/CMMMech">GitHub</a>
     <a href="https://culturebotai.github.io/mechs/">All Mech projects</a>
   </nav>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
 <h1>Material tree</h1>
 <p>Browse materials by their recorded material kind.</p>
 <p><a href="browse.html">Browse the full catalogue</a></p>
-<div id="catalogue-tree"></div>
-<noscript><p>The interactive tree requires JavaScript. <a href="browse.html">Use the catalogue</a>.</p></noscript>
+<div id="catalogue-tree">
+  <ul>
+    <li><a href="kinds/commodity.html">commodity (36)</a></li>
+    <li><a href="kinds/element.html">element (66)</a></li>
+    <li><a href="kinds/mineral.html">mineral (462)</a></li>
+    <li><a href="kinds/mineral_group.html">mineral group (7)</a></li>
+    <li><a href="kinds/primary_resource.html">primary resource (31)</a></li>
+    <li><a href="kinds/secondary_resource.html">secondary resource (112)</a></li>
+  </ul>
+</div>
 <script>/* A category tree with separately navigable, directed record relationships. */
 (() => {
   "use strict";
@@ -433,78 +442,60 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
   globalThis.MechTree = {mount};
 })();</script>
-<script>/* Index a standalone Mech tree snapshot using the shared browser view contract. */
-function createPortableTree(data) {
-  const pageSize = 50;
-  const byId = new Map();
-  const groups = new Map();
-  const sorted = [...data.records].sort((left, right) =>
-    left.label.localeCompare(right.label) || left.id.localeCompare(right.id));
-  for (const record of sorted) {
-    byId.set(record.id, record);
-    if (!groups.has(record.group)) groups.set(record.group, {all: [], categories: new Map()});
-    const group = groups.get(record.group);
-    group.all.push(record);
-    for (const category of record.categories) {
-      if (!group.categories.has(category)) group.categories.set(category, []);
-      group.categories.get(category).push(record);
-    }
-  }
-  const compareLabels = (left, right) => left.label.localeCompare(right.label);
-  const summary = Array.from(groups, ([id, group]) => ({
-    id,
-    label: id,
-    count: group.all.length,
-    children: Array.from(group.categories, ([category, members]) =>
-      ({id: category, label: category, count: members.length})).sort(compareLabels),
-  })).sort(compareLabels);
-  return {
-    title: data.title,
-    groupsPartitionRecords: true,
-    groups: () => summary,
-    records(groupId, categoryId, page = 1) {
-      const group = groups.get(groupId);
-      const members = (categoryId == null ? group?.all : group?.categories.get(categoryId)) || [];
-      const pages = Math.ceil(members.length / pageSize);
-      const current = Math.max(1, Math.min(page, pages));
-      const items = members.slice((current - 1) * pageSize, current * pageSize)
-        .map(({id, label}) => ({id, label}));
-      return {items, page: current, pages, total: members.length};
-    },
-    record(id) {
-      const record = byId.get(id);
-      if (!record) return null;
-      const relations = (record.relations || []).map(relation => ({
-        ...relation, targetLocal: byId.has(relation.target),
-      }));
-      return {...record, relations};
-    },
-  };
-}</script>
 <script>
 (() => {
-  let catalogue;
-  async function groups() {
-    const response = await fetch("index.json");
-    if (!response.ok) throw new Error("Could not read the catalogue");
-    const rows = await response.json();
-    catalogue = createPortableTree({title: "Material tree", records: rows.map(row => ({
-        id: row.id, label: row.name, group: "Materials",
-        categories: [row.material_kind.replaceAll("_", " ")], url: row.page,
-    }))});
-    return catalogue.groups();
+  // The tree uses the fragment for selection and focuses each new view itself.
+  history.scrollRestoration = "manual";
+  document.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("main-content").focus();
+  });
+
+  const categories = [["commodity", 36], ["element", 66], ["mineral", 462], ["mineral_group", 7], ["primary_resource", 31], ["secondary_resource", 112]].map(([kind, count]) => {
+    const label = kind.replaceAll("_", " ");
+    return {id: label, label, kind, count};
+  });
+  const cache = new Map();
+  const known = new Map();
+
+  async function read(path) {
+    if (!cache.has(path)) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error("Could not read " + path);
+      cache.set(path, await response.json());
+    }
+    return cache.get(path);
   }
+
   MechTree.mount(document.getElementById("catalogue-tree"), {
     title: "Material tree overview",
-    groups, groupsPartitionRecords: true,
-    records: (...args) => catalogue.records(...args), record: id => catalogue.record(id),
+    groupsPartitionRecords: true,
+    groups: () => [{
+      id: "Materials", label: "Materials", count: 714, children: categories,
+    }],
+    async records(group, id, page = 1) {
+      const {kind, count} = categories.find(category => category.id === id);
+      const pages = Math.ceil(count / 50);
+      const current = Math.min(page, pages);
+      const items = await read(`tree/${kind}-${current}.json`);
+      for (const item of items) known.set(item.id, item);
+      return {items, page: current, pages, total: count};
+    },
+    async record(id) {
+      const item = known.get(id);
+      if (item) return {...item, relations: []};
+      // A direct link or an ID search can precede opening any category.
+      const row = (await read("index.json")).find(row => row.id === id);
+      return row ? {id, label: row.name, url: row.page, relations: []} : null;
+    },
     relationshipsNote: "This tree shows catalogue classifications. Open the full record for its annotations and links.",
   });
 })();
 </script>
 </main>
 <footer>
-  <p><strong>CMMMech</strong> · Critical Materials and Minerals Mechanism Ontology · data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE-CODE">BSD-3-Clause</a> · <a href="index.json" download>Download index.json</a> · <a href="corpus_map.json" download>Download corpus_map.json</a> · <a href="https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml">LinkML schema</a> · generated by <code>scripts/render_pages.py</code> (714 materials · 613 mechanisms · latest curation 2026-11-11 · corpus digest <code>9b436618bc0f</code>)</p>
+  <p><strong>CMMMech</strong> · Critical Materials and Minerals Mechanism Ontology · <a href="index.html#downloads">Downloads</a> · <a href="index.json" download>Download index.json</a> · <a href="corpus_map.json" download>Download corpus_map.json</a> · <a href="schema.html">LinkML schema</a> (<a href="https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml">YAML</a>) · generated by <code>scripts/render_pages.py</code> (714 materials · 613 mechanisms · latest curation 2026-11-11 · corpus digest <code>9b436618bc0f</code>)</p>
+  <p class="license">Project data: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE-DATA">CC BY 4.0</a>. Code: <a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE-CODE">BSD-3-Clause</a>. Third-party source material keeps its own terms (<a href="https://github.com/CultureBotAI/CMMMech/blob/main/LICENSE">licence scope</a>).</p>
   <p class="fam">
     <a href="https://culturebotai.github.io/CultureMech/">CultureMech</a> ·
     <a href="https://culturebotai.github.io/MediaIngredientMech/">MediaIngredientMech</a> ·
